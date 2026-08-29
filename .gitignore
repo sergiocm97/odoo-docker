@@ -1,0 +1,8 @@
+.env
+config/traefik.yml
+secrets/*
+!secrets/.gitkeep
+backups/*
+!backups/.gitkeep
+
+*.log

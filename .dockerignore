@@ -1,0 +1,9 @@
+.env
+.git
+.gitignore
+addons
+backups
+config
+README.md
+scripts
+secrets

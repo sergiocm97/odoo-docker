@@ -1,0 +1,79 @@
+name: ${COMPOSE_PROJECT_NAME:-odoo}
+
+services:
+  db:
+    container_name: odoo-db
+    image: ${POSTGRES_IMAGE:-postgres:15-bookworm}
+    restart: unless-stopped
+    shm_size: 1gb
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgresql_password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/pgdata
+    secrets:
+      - postgresql_password
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    security_opt:
+      - no-new-privileges:true
+
+  odoo:
+    container_name: odoo
+    build:
+      context: .
+      dockerfile: docker/odoo.Dockerfile
+      args:
+        ODOO_BASE_IMAGE: ${ODOO_IMAGE:-odoo:19.0}
+    image: ${COMPOSE_PROJECT_NAME:-odoo}-app:${ODOO_VERSION:-19}
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      PORT: 5432
+      USER: ${POSTGRES_USER:-odoo}
+      PASSWORD_FILE: /run/secrets/postgresql_password
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./config/odoo.conf:/etc/odoo/odoo.conf.template:ro
+      - ./addons:/mnt/extra-addons:ro
+    secrets:
+      - postgresql_password
+      - odoo_master_password
+    ports:
+      - "8069:8069"
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:8069/web/login"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 90s
+
+volumes:
+  postgres_data:
+  odoo_data:
+
+networks:
+  backend:
+
+secrets:
+  postgresql_password:
+    file: ./secrets/postgresql_password
+  odoo_master_password:
+    file: ./secrets/odoo_master_password
