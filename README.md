@@ -1,49 +1,69 @@
-# Odoo con Docker y PostgreSQL
+# Odoo con PostgreSQL, Traefik y Cloudflare Tunnel
 
-Plantilla basica para ejecutar Odoo 19 Community junto a PostgreSQL 15 mediante
-Docker Compose. Odoo queda disponible directamente a traves del puerto `8069`
-del servidor.
+Plantilla Docker para ejecutar Odoo 19 Community con PostgreSQL 15 y publicarlo
+en `https://odoo.homelabsc.com` mediante Traefik y Cloudflare Tunnel.
 
-Esta primera version no incluye proxy inverso, dominio, HTTPS, Traefik ni
-Cloudflare.
+No es necesario abrir puertos en el router. Odoo y PostgreSQL tampoco publican
+puertos directamente en el servidor.
+
+## Arquitectura
+
+```text
+Internet
+   |
+   | HTTPS
+   v
+Cloudflare
+   |
+   | Cloudflare Tunnel
+   v
+cloudflared --> Traefik --> Odoo:8069 --> PostgreSQL:5432
+```
+
+- Cloudflare termina la conexión HTTPS pública.
+- `cloudflared` mantiene una conexión saliente con Cloudflare.
+- Traefik enruta `odoo.homelabsc.com` hacia Odoo.
+- PostgreSQL solo es accesible desde la red interna de Docker.
+- Traefik no usa el socket de Docker ni expone su dashboard.
 
 ## Requisitos
 
-- Linux con Docker Engine instalado.
-- Plugin Docker Compose.
-- Puerto TCP `8069` accesible desde la red local.
+- Linux con Docker Engine y Docker Compose.
+- El dominio `homelabsc.com` administrado desde Cloudflare.
+- Un túnel de Cloudflare con una aplicación publicada para:
 
-Comprobacion:
-
-```bash
-docker --version
-docker compose version
+```text
+Hostname: odoo.homelabsc.com
+Service URL: http://traefik:80
 ```
+
+No se necesitan una IP pública fija ni reglas NAT para los puertos `80/443`.
 
 ## Estructura
 
 ```text
 .
-├── addons/                         # modulos propios de Odoo
+├── addons/                          # módulos propios de Odoo
 ├── config/
-│   └── odoo.conf                   # configuracion basica de Odoo
+│   ├── odoo.conf                    # configuración endurecida de Odoo
+│   └── traefik-dynamic.yml          # ruta del dominio hacia Odoo
 ├── docker/
-│   ├── odoo.Dockerfile             # imagen personalizada de Odoo
-│   └── odoo-secure-entrypoint.sh   # carga la contrasena maestra de forma segura
-├── secrets/                        # contrasenas locales; no se sube a Git
+│   ├── odoo.Dockerfile              # imagen personalizada de Odoo
+│   └── odoo-secure-entrypoint.sh    # carga la contraseña maestra
+├── secrets/                         # secretos locales, excluidos de Git
 ├── .dockerignore
 ├── .gitignore
 ├── compose.yaml
 └── README.md
 ```
 
-Los datos de PostgreSQL y el filestore de Odoo se guardan en volumenes de
-Docker. No se pierden al recrear los contenedores.
+Los volúmenes `postgres_data` y `odoo_data` conservan respectivamente la base de
+datos y el filestore de Odoo al recrear los contenedores.
 
-## 1. Crear las contrasenas locales
+## Secretos locales
 
-Los secretos no se incluyen en el repositorio. Despues de clonar la plantilla,
-crea la carpeta y los dos archivos requeridos:
+Los secretos no se incluyen en Git. Después de clonar el repositorio, crea la
+carpeta y los archivos requeridos:
 
 ```bash
 mkdir -p secrets
@@ -51,88 +71,94 @@ openssl rand -hex 32 > secrets/postgresql_password
 openssl rand -hex 32 > secrets/odoo_master_password
 ```
 
-Odoo se ejecuta dentro del contenedor con el grupo numerico `101`. Dale acceso
-de lectura a ese grupo sin exponer las contrasenas al resto de usuarios:
+El token del túnel se obtiene desde el panel de Cloudflare. Introdúcelo sin
+guardarlo en el historial del shell:
+
+```bash
+IFS= read -r -s -p "Token de Cloudflare: " CLOUDFLARE_TUNNEL_TOKEN
+printf '\n'
+printf '%s\n' "$CLOUDFLARE_TUNNEL_TOKEN" > secrets/cloudflare_tunnel_token
+unset CLOUDFLARE_TUNNEL_TOKEN
+```
+
+Aplica los permisos que necesitan los usuarios internos de las imágenes:
 
 ```bash
 sudo chgrp 101 secrets/postgresql_password secrets/odoo_master_password
 chmod 640 secrets/postgresql_password secrets/odoo_master_password
+
+sudo chgrp 65532 secrets/cloudflare_tunnel_token
+chmod 640 secrets/cloudflare_tunnel_token
 ```
 
-- `postgresql_password`: contrasena usada entre Odoo y PostgreSQL.
-- `odoo_master_password`: contrasena maestra para crear, restaurar o eliminar
-  bases de datos desde Odoo.
+- `postgresql_password`: contraseña usada entre Odoo y PostgreSQL.
+- `odoo_master_password`: permite administrar bases de datos cuando el gestor
+  está habilitado temporalmente.
+- `cloudflare_tunnel_token`: conecta `cloudflared` con el túnel remoto.
 
-La contrasena del usuario administrador de Odoo no se configura en estos
-archivos. Se elige desde el navegador al crear la primera base de datos.
+La contraseña del administrador funcional de Odoo se elige al crear la base de
+datos y se almacena dentro de PostgreSQL.
 
-## 2. Arrancar Odoo
+## Primera creación de la base
 
-Desde la raiz del proyecto:
+La configuración publicada está endurecida para una base existente llamada
+`odoo`:
+
+```ini
+list_db = False
+dbfilter = ^odoo$
+```
+
+En una instalación nueva, antes del primer arranque cambia temporalmente en
+`config/odoo.conf`:
+
+```ini
+list_db = True
+```
+
+Arranca la plataforma, abre `https://odoo.homelabsc.com` y crea una base llamada
+exactamente `odoo`. Después vuelve a establecer `list_db = False` y recrea Odoo.
+
+## Arranque
 
 ```bash
 docker compose up -d --build
 ```
 
-La primera ejecucion construye la imagen personalizada y descarga las imagenes
-necesarias. Los contenedores se llaman:
+Los contenedores se llaman:
 
 - `odoo`
 - `odoo-db`
+- `traefik`
+- `cloudflared`
 
-Comprueba su estado con:
+Comprueba su estado y los últimos registros:
 
 ```bash
 docker compose ps
-docker compose logs --tail=100 odoo
+docker compose logs --tail=100 odoo traefik cloudflared
 ```
 
-## 3. Acceder y crear la base de datos
-
-Desde otro equipo de la misma red abre:
+Acceso público:
 
 ```text
-http://IP_DEL_SERVIDOR:8069
+https://odoo.homelabsc.com
 ```
 
-Por ejemplo:
+El acceso directo `http://IP_DEL_SERVIDOR:8069` está deshabilitado.
 
-```text
-http://192.168.0.228:8069
-```
+## Operación habitual
 
-En la pantalla inicial de Odoo:
-
-1. Introduce como contrasena maestra el contenido de
-   `secrets/odoo_master_password`.
-2. Elige el nombre de la base de datos.
-3. Escribe el correo y la contrasena del administrador de Odoo.
-4. Decide si quieres cargar datos de demostracion.
-
-Para consultar localmente la contrasena maestra:
-
-```bash
-sed -n '1p' secrets/odoo_master_password
-```
-
-## Operacion habitual
-
-Arrancar los servicios:
+Arrancar:
 
 ```bash
 docker compose up -d
 ```
 
-Pararlos:
+Parar sin borrar datos:
 
 ```bash
 docker compose down
-```
-
-Ver los logs de Odoo:
-
-```bash
-docker compose logs -f odoo
 ```
 
 Reiniciar Odoo:
@@ -141,15 +167,34 @@ Reiniciar Odoo:
 docker compose restart odoo
 ```
 
+Ver registros en tiempo real:
+
+```bash
+docker compose logs -f odoo traefik cloudflared
+```
+
 No utilices `docker compose down -v` salvo que quieras eliminar definitivamente
-la base de datos y el filestore almacenados en los volumenes.
+la base de datos y el filestore.
 
-## Modulos propios
+## Módulos propios
 
-Copia tus modulos dentro de `addons/` y reinicia Odoo:
+Copia los módulos dentro de `addons/` y reinicia Odoo:
 
 ```bash
 docker compose restart odoo
 ```
 
-La carpeta esta montada en el contenedor como `/mnt/extra-addons`.
+La carpeta se monta en el contenedor como `/mnt/extra-addons` en modo de solo
+lectura.
+
+## Cambiar el dominio
+
+Para utilizar otro hostname:
+
+1. Cambia la regla `Host(...)` en `config/traefik-dynamic.yml`.
+2. Cambia o crea la aplicación publicada en Cloudflare Tunnel.
+3. Reinicia Traefik y `cloudflared`.
+
+```bash
+docker compose restart traefik cloudflared
+```

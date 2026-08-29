@@ -1,0 +1,21 @@
+http:
+  routers:
+    odoo:
+      rule: Host(`odoo.homelabsc.com`)
+      entryPoints:
+        - web
+      middlewares:
+        - cloudflare-https
+      service: odoo
+
+  middlewares:
+    cloudflare-https:
+      headers:
+        customRequestHeaders:
+          X-Forwarded-Proto: https
+
+  services:
+    odoo:
+      loadBalancer:
+        servers:
+          - url: http://odoo:8069

@@ -51,10 +51,9 @@ services:
     secrets:
       - postgresql_password
       - odoo_master_password
-    ports:
-      - "8069:8069"
     networks:
       - backend
+      - tunnel
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "--show-error", "http://127.0.0.1:8069/web/login"]
       interval: 30s
@@ -65,15 +64,54 @@ services:
       - no-new-privileges:true
     stop_grace_period: 90s
 
+  traefik:
+    container_name: traefik
+    image: traefik:v3.6
+    restart: unless-stopped
+    command:
+      - --api.dashboard=false
+      - --providers.file.filename=/etc/traefik/dynamic.yml
+      - --providers.file.watch=true
+      - --entrypoints.web.address=:80
+      - --log.level=INFO
+    depends_on:
+      odoo:
+        condition: service_healthy
+    volumes:
+      - ./config/traefik-dynamic.yml:/etc/traefik/dynamic.yml:ro
+    networks:
+      - tunnel
+    security_opt:
+      - no-new-privileges:true
+
+  cloudflared:
+    container_name: cloudflared
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command:
+      - tunnel
+      - run
+      - --token-file
+      - /run/secrets/cloudflare_tunnel_token
+    secrets:
+      - cloudflare_tunnel_token
+    networks:
+      - tunnel
+    security_opt:
+      - no-new-privileges:true
+
 volumes:
   postgres_data:
   odoo_data:
 
 networks:
   backend:
+  tunnel:
 
 secrets:
   postgresql_password:
     file: ./secrets/postgresql_password
   odoo_master_password:
     file: ./secrets/odoo_master_password
+  cloudflare_tunnel_token:
+    file: ./secrets/cloudflare_tunnel_token
