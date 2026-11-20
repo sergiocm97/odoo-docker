@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fitjourney_profile_user,fitjourney.profile.user,model_fitjourney_profile,group_fitjourney_user,1,1,1,1
+access_fitjourney_metric_type_user,fitjourney.metric.type.user,model_fitjourney_metric_type,group_fitjourney_user,1,0,0,0
+access_fitjourney_metric_type_manager,fitjourney.metric.type.manager,model_fitjourney_metric_type,group_fitjourney_manager,1,1,1,1
+access_fitjourney_metric_user,fitjourney.metric.user,model_fitjourney_metric,group_fitjourney_user,1,1,1,1

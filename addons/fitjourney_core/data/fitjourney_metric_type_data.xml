@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="metric_type_weight" model="fitjourney.metric.type">
+        <field name="name">Body Weight</field>
+        <field name="code">weight</field>
+        <field name="unit">kg</field>
+        <field name="validation_rule">positive</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="metric_type_height" model="fitjourney.metric.type">
+        <field name="name">Height</field>
+        <field name="code">height</field>
+        <field name="unit">cm</field>
+        <field name="validation_rule">positive</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="metric_type_muscle_mass_percentage" model="fitjourney.metric.type">
+        <field name="name">Muscle Mass Percentage</field>
+        <field name="code">muscle_mass_percentage</field>
+        <field name="unit">percentage</field>
+        <field name="validation_rule">percentage</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="metric_type_body_fat_percentage" model="fitjourney.metric.type">
+        <field name="name">Body Fat Percentage</field>
+        <field name="code">body_fat_percentage</field>
+        <field name="unit">percentage</field>
+        <field name="validation_rule">percentage</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="metric_type_resting_heart_rate" model="fitjourney.metric.type">
+        <field name="name">Resting Heart Rate</field>
+        <field name="code">resting_heart_rate</field>
+        <field name="unit">bpm</field>
+        <field name="validation_rule">positive</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="metric_type_waist_circumference" model="fitjourney.metric.type">
+        <field name="name">Waist Circumference</field>
+        <field name="code">waist_circumference</field>
+        <field name="unit">cm</field>
+        <field name="validation_rule">positive</field>
+        <field name="sequence">60</field>
+    </record>
+</odoo>

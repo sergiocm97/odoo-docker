@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fitjourney_profile_view_list" model="ir.ui.view">
+        <field name="name">fitjourney.profile.list</field>
+        <field name="model">fitjourney.profile</field>
+        <field name="arch" type="xml">
+            <list string="Profiles">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="fitjourney_profile_view_form" model="ir.ui.view">
+        <field name="name">fitjourney.profile.form</field>
+        <field name="model">fitjourney.profile</field>
+        <field name="arch" type="xml">
+            <form string="FitJourney Profile">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_metric_history"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-balance-scale"
+                            context="{'fitjourney_metric_code': 'weight'}"
+                        >
+                            <field
+                                name="latest_weight"
+                                string="Weight (kg)"
+                                widget="statinfo"
+                            />
+                        </button>
+                        <button
+                            name="action_open_metric_history"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-arrows-v"
+                            context="{'fitjourney_metric_code': 'height'}"
+                        >
+                            <field
+                                name="latest_height"
+                                string="Height (cm)"
+                                widget="statinfo"
+                            />
+                        </button>
+                        <button
+                            name="action_open_metric_history"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-male"
+                            context="{'fitjourney_metric_code': 'muscle_mass_percentage'}"
+                        >
+                            <field
+                                name="latest_muscle_mass_percentage"
+                                string="Muscle Mass (%)"
+                                widget="statinfo"
+                            />
+                        </button>
+                        <button
+                            name="action_open_metric_history"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-percent"
+                            context="{'fitjourney_metric_code': 'body_fat_percentage'}"
+                        >
+                            <field
+                                name="latest_body_fat_percentage"
+                                string="Body Fat (%)"
+                                widget="statinfo"
+                            />
+                        </button>
+                        <button
+                            name="action_open_metric_history"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-heartbeat"
+                            context="{'fitjourney_metric_code': 'resting_heart_rate'}"
+                        >
+                            <field
+                                name="latest_resting_heart_rate"
+                                string="Resting Heart Rate (bpm)"
+                                widget="statinfo"
+                            />
+                        </button>
+                        <button
+                            name="action_open_metric_history"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-arrows-h"
+                            context="{'fitjourney_metric_code': 'waist_circumference'}"
+                        >
+                            <field
+                                name="latest_waist_circumference"
+                                string="Waist Circumference (cm)"
+                                widget="statinfo"
+                            />
+                        </button>
+                    </div>
+                    <group>
+                        <field name="user_id" readonly="1"/>
+                        <field name="birth_date"/>
+                        <field name="age" readonly="1"/>
+                        <field name="body_mass_index" readonly="1"/>
+                        <field name="waist_to_height_ratio" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="fitjourney_profile_action_my" model="ir.actions.server">
+        <field name="name">My Profile</field>
+        <field name="model_id" ref="model_fitjourney_profile"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_my_profile()</field>
+    </record>
+
+</odoo>
+

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fitjourney_metric_type_view_list" model="ir.ui.view">
+        <field name="name">fitjourney.metric.type.list</field>
+        <field name="model">fitjourney.metric.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="unit"/>
+                <field name="validation_rule"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="fitjourney_metric_type_view_form" model="ir.ui.view">
+        <field name="name">fitjourney.metric.type.form</field>
+        <field name="model">fitjourney.metric.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="unit"/>
+                        </group>
+                        <group>
+                            <field name="validation_rule"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="fitjourney_metric_type_action" model="ir.actions.act_window">
+        <field name="name">Metric Types</field>
+        <field name="res_model">fitjourney.metric.type</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="group_ids"
+            eval="[(4, ref('fitjourney_core.group_fitjourney_manager'))]"
+        />
+    </record>
+
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="fitjourney_menu_root"
+        name="FitJourney"
+        sequence="10"
+        web_icon="fitjourney_core,static/description/icon.png"
+        groups="fitjourney_core.group_fitjourney_user"
+    />
+
+    <menuitem
+        id="fitjourney_menu_profile"
+        name="My Profile"
+        parent="fitjourney_menu_root"
+        action="fitjourney_profile_action_my"
+        sequence="10"
+        groups="fitjourney_core.group_fitjourney_user"
+    />
+
+    <menuitem
+        id="fitjourney_menu_metric"
+        name="Measurements"
+        parent="fitjourney_menu_root"
+        action="fitjourney_metric_action"
+        sequence="20"
+        groups="fitjourney_core.group_fitjourney_user"
+    />
+
+    <menuitem
+        id="fitjourney_menu_configuration"
+        name="Configuration"
+        parent="fitjourney_menu_root"
+        sequence="90"
+        groups="fitjourney_core.group_fitjourney_manager"
+    />
+
+    <menuitem
+        id="fitjourney_menu_metric_type"
+        name="Metric Types"
+        parent="fitjourney_menu_configuration"
+        action="fitjourney_metric_type_action"
+        sequence="10"
+        groups="fitjourney_core.group_fitjourney_manager"
+    />
+</odoo>

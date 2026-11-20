@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fitjourney_metric_view_list" model="ir.ui.view">
+        <field name="name">fitjourney.metric.list</field>
+        <field name="model">fitjourney.metric</field>
+        <field name="arch" type="xml">
+            <list string="Measurements" default_order="measured_at desc, id desc">
+                <field name="profile_id"/>
+                <field name="measured_at"/>
+                <field name="metric_type_id"/>
+                <field name="value"/>
+                <field name="unit"/>
+                <field name="source"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="fitjourney_metric_view_form" model="ir.ui.view">
+        <field name="name">fitjourney.metric.form</field>
+        <field name="model">fitjourney.metric</field>
+        <field name="arch" type="xml">
+            <form string="Measurement">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="profile_id" options="{'no_create': True}"/>
+                            <field
+                                name="metric_type_id"
+                                options="{'no_create': True}"
+                            />
+                            <field name="measured_at"/>
+                        </group>
+                        <group>
+                            <field name="value"/>
+                            <field name="unit" readonly="1"/>
+                            <field name="source"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note" placeholder="Optional note..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="fitjourney_metric_view_search" model="ir.ui.view">
+        <field name="name">fitjourney.metric.search</field>
+        <field name="model">fitjourney.metric</field>
+        <field name="arch" type="xml">
+            <search string="Measurements">
+                <field name="profile_id"/>
+                <field name="metric_type_id"/>
+                <field name="measured_at"/>
+                <filter
+                    name="group_by_metric_type"
+                    string="Metric Type"
+                    context="{'group_by': 'metric_type_id'}"
+                />
+                <filter
+                    name="group_by_profile"
+                    string="Profile"
+                    context="{'group_by': 'profile_id'}"
+                    groups="fitjourney_core.group_fitjourney_data_administrator"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="fitjourney_metric_action" model="ir.actions.act_window">
+        <field name="name">Measurements</field>
+        <field name="res_model">fitjourney.metric</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="fitjourney_metric_view_search"/>
+    </record>
+</odoo>

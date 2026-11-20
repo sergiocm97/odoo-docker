@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_fitjourney" model="ir.module.category">
+        <field name="name">FitJourney</field>
+        <field name="sequence">35</field>
+    </record>
+
+    <record id="privilege_fitjourney" model="res.groups.privilege">
+        <field name="name">FitJourney</field>
+        <field name="category_id" ref="module_category_fitjourney"/>
+        <field name="sequence">35</field>
+    </record>
+
+    <record id="group_fitjourney_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="privilege_id" ref="privilege_fitjourney"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Can manage their own FitJourney profile.</field>
+    </record>
+
+    <record id="group_fitjourney_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="privilege_id" ref="privilege_fitjourney"/>
+        <field name="implied_ids" eval="[(4, ref('group_fitjourney_user'))]"/>
+        <field name="comment">Can configure FitJourney without implicit access to personal profiles.</field>
+    </record>
+
+    <record id="group_fitjourney_data_administrator" model="res.groups">
+        <field name="name">Data Administrator</field>
+        <field name="privilege_id" ref="privilege_fitjourney"/>
+        <field name="implied_ids" eval="[(4, ref('group_fitjourney_manager'))]"/>
+        <field name="comment">Can access all FitJourney personal data for authorized administration.</field>
+    </record>
+
+    <record id="fitjourney_profile_rule_owner" model="ir.rule">
+        <field name="name">FitJourney profile: owner only</field>
+        <field name="model_id" ref="model_fitjourney_profile"/>
+        <field name="groups" eval="[(4, ref('group_fitjourney_user'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+    </record>
+
+    <record id="fitjourney_profile_rule_data_administrator" model="ir.rule">
+        <field name="name">FitJourney profile: data administrator access</field>
+        <field name="model_id" ref="model_fitjourney_profile"/>
+        <field name="groups" eval="[(4, ref('group_fitjourney_data_administrator'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="fitjourney_metric_rule_owner" model="ir.rule">
+        <field name="name">FitJourney metric: owner only</field>
+        <field name="model_id" ref="model_fitjourney_metric"/>
+        <field name="groups" eval="[(4, ref('group_fitjourney_user'))]"/>
+        <field name="domain_force">[('profile_id.user_id', '=', user.id)]</field>
+    </record>
+
+    <record id="fitjourney_metric_rule_data_administrator" model="ir.rule">
+        <field name="name">FitJourney metric: data administrator access</field>
+        <field name="model_id" ref="model_fitjourney_metric"/>
+        <field name="groups" eval="[(4, ref('group_fitjourney_data_administrator'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>
+
