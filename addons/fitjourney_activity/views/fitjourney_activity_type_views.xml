@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fitjourney_activity_type_view_list" model="ir.ui.view">
+        <field name="name">fitjourney.activity.type.list</field>
+        <field name="model">fitjourney.activity.type</field>
+        <field name="arch" type="xml">
+            <list string="Activity Types">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="requires_exercise"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="fitjourney_activity_type_view_form" model="ir.ui.view">
+        <field name="name">fitjourney.activity.type.form</field>
+        <field name="model">fitjourney.activity.type</field>
+        <field name="arch" type="xml">
+            <form string="Activity Type">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="requires_exercise"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Visible Columns" name="visible_columns">
+                            <group>
+                                <group>
+                                    <field name="show_set_count"/>
+                                    <field name="show_repetitions"/>
+                                    <field name="show_weight"/>
+                                </group>
+                                <group>
+                                    <field name="show_duration"/>
+                                    <field name="show_distance"/>
+                                    <field name="show_elevation_gain"/>
+                                    <field name="show_heart_rate"/>
+                                </group>
+                                <group>
+                                    <field name="show_volume"/>
+                                    <field name="show_pace"/>
+                                    <field name="show_speed"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Exercises" name="exercises">
+                            <field
+                                name="exercise_ids"
+                                widget="many2many_tags"
+                                nolabel="1"
+                                options="{'no_create': True}"
+                            />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="fitjourney_activity_type_action" model="ir.actions.act_window">
+        <field name="name">Activity Types</field>
+        <field name="res_model">fitjourney.activity.type</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="group_ids"
+            eval="[(4, ref('fitjourney_core.group_fitjourney_manager'))]"
+        />
+    </record>
+</odoo>

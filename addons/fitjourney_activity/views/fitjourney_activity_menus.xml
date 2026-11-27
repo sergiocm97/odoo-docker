@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="fitjourney_menu_activity"
+        name="Activities"
+        parent="fitjourney_core.fitjourney_menu_root"
+        action="fitjourney_activity_action"
+        sequence="30"
+        groups="fitjourney_core.group_fitjourney_user"
+    />
+
+    <menuitem
+        id="fitjourney_menu_activity_type"
+        name="Activity Types"
+        parent="fitjourney_core.fitjourney_menu_configuration"
+        action="fitjourney_activity_type_action"
+        sequence="20"
+        groups="fitjourney_core.group_fitjourney_manager"
+    />
+
+    <menuitem
+        id="fitjourney_menu_exercise"
+        name="Exercises"
+        parent="fitjourney_core.fitjourney_menu_configuration"
+        action="fitjourney_exercise_action"
+        sequence="30"
+        groups="fitjourney_core.group_fitjourney_manager"
+    />
+</odoo>

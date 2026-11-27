@@ -5,14 +5,14 @@
 | Módulo técnico | `fitjourney_activity` |
 | Nombre de producto | FitJourney Activity |
 | Versión objetivo | Odoo 19 Community |
-| Versión de la especificación | 0.1.0 |
+| Versión de la especificación | 0.2.14 |
 | Estado | Aprobado para iniciar el desarrollo |
 
 ## Cómo leer este documento
 
 Este archivo es la fuente de verdad del comportamiento esperado de
-`fitjourney_activity`. La aparición de una característica en esta especificación
-no implica que ya esté implementada.
+`fitjourney_activity`. La aparición de una característica en esta
+especificación no implica que ya esté implementada.
 
 Los requisitos y escenarios utilizarán uno de estos estados:
 
@@ -30,36 +30,40 @@ una decisión todavía abierta.
 
 ## 1. Propósito
 
-`fitjourney_activity` gestionará las sesiones de actividad física realizadas por
-los usuarios de FitJourney. Cada sesión pertenecerá siempre a un perfil de
-`fitjourney_core` y podrá registrarse manualmente o proceder, en versiones
-posteriores, de una importación externa.
+`fitjourney_activity` gestionará las sesiones de actividad física realizadas
+por los usuarios de FitJourney. Cada actividad pertenecerá siempre a un perfil
+de `fitjourney_core` y podrá contener uno o varios bloques de trabajo.
 
-El módulo deberá representar actividades de naturaleza diferente sin convertir
-la sesión en un modelo con numerosos campos opcionales. Para ello separará:
+El módulo utilizará un modelo deliberadamente sencillo:
 
-- Los datos comunes de cualquier sesión.
-- Las medidas configuradas para cada tipo de actividad.
-- Los ejercicios realizados dentro de una sesión cuando sean aplicables.
-- Las series y sus medidas específicas.
+- Una cabecera para los datos comunes de la actividad.
+- Líneas con las magnitudes disponibles para cada bloque de trabajo.
+- Un catálogo configurable de tipos de actividad.
+- Un catálogo de ejercicios relacionado con los tipos compatibles.
+
+Una línea no representará necesariamente una serie individual. Representará un
+bloque homogéneo en el que se repiten las mismas condiciones. Por ejemplo,
+cuatro series de doce repeticiones con sesenta kilogramos se registrarán en una
+sola línea.
 
 El módulo almacenará datos de actividad y rendimiento deportivo. No realizará
-diagnósticos médicos ni convertirá sus resultados en recomendaciones clínicas.
+diagnósticos médicos ni transformará sus resultados en recomendaciones
+clínicas.
 
 ## 2. Alcance
 
 ### 2.1. Incluido en la primera versión
 
 - Catálogo configurable de tipos de actividad.
-- Catálogo reutilizable de definiciones de medida.
-- Configuración de las medidas aplicables a cada tipo de actividad.
-- Registro manual de sesiones siempre asociadas a un perfil.
-- Generación automática de las líneas de medida al seleccionar un tipo.
-- Medidas manuales y medidas derivadas mediante cálculos controlados.
 - Catálogo configurable de ejercicios.
-- Registro de ejercicios realizados dentro de una sesión.
-- Registro de series y de las medidas utilizadas por cada ejercicio.
-- Consulta cronológica de actividades y preparación de datos para análisis.
+- Relación Many2many entre ejercicios y tipos compatibles.
+- Registro manual de actividades asociadas obligatoriamente a un perfil.
+- Registro de bloques de fuerza, resistencia o cardio mediante líneas.
+- Visibilidad de columnas adaptada al tipo de actividad.
+- Cálculo del volumen de entrenamiento.
+- Cálculo del ritmo medio.
+- Cálculo de la velocidad media.
+- Consulta cronológica de actividades y preparación para análisis.
 - Procedencia manual o importada y referencia externa para futuras
   integraciones.
 - Privacidad por propietario y acceso transversal mediante el rol explícito de
@@ -67,48 +71,50 @@ diagnósticos médicos ni convertirá sus resultados en recomendaciones clínica
 
 ### 2.2. Fuera del alcance inicial
 
-- Integraciones concretas con relojes, dispositivos o proveedores externos.
-- Almacenamiento de recorridos GPS o ficheros de geolocalización.
+- Modelos dinámicos de definiciones o valores de medida.
+- Un modelo independiente por cada serie.
 - Planes, rutinas o calendarios de entrenamiento.
+- Integraciones concretas con relojes, dispositivos o proveedores externos.
+- Recorridos GPS o ficheros de geolocalización.
+- Conversiones entre sistemas de unidades.
 - Recomendaciones automáticas o generación mediante inteligencia artificial.
 - Gestión nutricional.
 - Gestión de gimnasios, socios, cuotas o facturación.
-- Definición de fórmulas arbitrarias mediante código introducido por usuarios.
 
 ## 3. Glosario
 
 | Término | Definición en FitJourney Activity |
 |---|---|
 | Actividad | Sesión concreta realizada por un perfil en una fecha determinada |
-| Tipo de actividad | Configuración reutilizable que identifica modalidades como carrera, ciclismo o gimnasio |
-| Definición de medida | Concepto reutilizable que establece qué se mide, su código técnico y su unidad |
-| Configuración de medida | Relación que indica que una definición se utiliza en un tipo de actividad o ejercicio |
-| Medida de actividad | Valor concreto registrado o calculado dentro de una sesión |
-| Ejercicio | Movimiento o trabajo configurable, como press de banca, sentadilla o plancha |
-| Ejercicio realizado | Aparición de un ejercicio dentro de una actividad concreta |
-| Serie | Bloque de trabajo de un ejercicio realizado |
-| Medida de serie | Valor concreto asociado a una serie, como peso, repeticiones o duración |
+| Tipo de actividad | Modalidad configurable, como carrera, ciclismo o gimnasio |
+| Ejercicio | Movimiento o trabajo reutilizable, como press de banca, sentadilla o plancha |
+| Línea de actividad | Bloque homogéneo de trabajo dentro de una actividad |
+| Serie | Repetición estructurada de un bloque de trabajo |
+| Repeticiones | Número de ejecuciones realizadas en cada serie |
+| Volumen | Resultado de multiplicar series, repeticiones y peso |
+| Ritmo | Tiempo empleado por unidad de distancia, expresado inicialmente en min/km |
 
 ## 4. Actores y privacidad
 
 ### 4.1. Usuario de FitJourney
 
 - Registra y consulta exclusivamente sus propias actividades.
-- Introduce las medidas manuales requeridas por el tipo de actividad.
-- Añade ejercicios y series cuando el tipo de actividad lo permita.
+- Añade los bloques de trabajo realizados.
+- Selecciona ejercicios compatibles con el tipo de actividad.
 - Consulta su histórico y su evolución.
 
 ### 4.2. Responsable de FitJourney
 
-- Configura catálogos de tipos, medidas y ejercicios.
-- No obtiene por defecto acceso transversal a las actividades personales.
+- Configura tipos de actividad y ejercicios.
+- Relaciona ejercicios con sus tipos compatibles.
+- No obtiene por defecto acceso transversal a actividades personales.
 - No hereda acceso a datos personales por pertenecer al grupo Manager.
 
 ### 4.3. Administrador de datos de FitJourney
 
 - Conserva las capacidades de configuración del responsable.
-- Puede consultar y gestionar transversalmente las sesiones y sus registros
-  dependientes mediante el grupo explícito definido en `fitjourney_core`.
+- Puede consultar y gestionar transversalmente actividades y líneas mediante
+  el grupo explícito definido en `fitjourney_core`.
 
 ### 4.4. Administrador técnico de Odoo
 
@@ -117,530 +123,637 @@ diagnósticos médicos ni convertirá sus resultados en recomendaciones clínica
 
 ## 5. Modelo funcional
 
+El dominio inicial estará formado por cuatro modelos:
+
 ```text
 fitjourney.profile
 └── fitjourney.activity
-    ├── fitjourney.activity.measure
-    └── fitjourney.activity.exercise
-        └── fitjourney.activity.set
-            └── fitjourney.activity.set.measure
+    └── fitjourney.activity.line
+        └── fitjourney.exercise (opcional)
+
+fitjourney.activity.type
+        ▲
+        │ Many2many
+        ▼
+fitjourney.exercise
 ```
 
-La configuración reutilizable se mantendrá separada de los datos personales:
+Las relaciones serán:
 
-```text
-fitjourney.activity.measure.type
-├── fitjourney.activity.type.measure
-│   └── fitjourney.activity.type
-└── configuración de medidas de ejercicio
-    └── fitjourney.exercise
-```
+- Un perfil tendrá varias actividades.
+- Una actividad pertenecerá a un único perfil.
+- Una actividad tendrá varias líneas.
+- Una línea pertenecerá a una única actividad.
+- Una línea podrá identificar un ejercicio.
+- Un ejercicio podrá utilizarse en varios tipos de actividad.
+- Un tipo de actividad podrá admitir varios ejercicios.
+- Un mismo ejercicio podrá aparecer varias veces en una misma actividad.
+
+La relación Many2many utilizará una tabla relacional técnica, pero no requerirá
+un quinto modelo funcional mientras no necesite atributos propios.
 
 ## 6. Requisitos funcionales
 
-### ACT-RF-001 — Sesión asociada a un perfil
+### ACT-RF-001 — Actividad asociada a un perfil
 
 Toda actividad deberá estar asociada obligatoriamente a un
-`fitjourney.profile`. Contendrá, como mínimo:
+`fitjourney.profile`. La cabecera contendrá, como mínimo:
 
+- Nombre interno generado automáticamente.
 - Perfil propietario.
 - Tipo de actividad.
 - Fecha y hora de inicio.
-- Estado.
 - Procedencia.
+- Referencia externa opcional.
 - Notas opcionales.
+- Líneas de actividad.
 
-Los estados iniciales serán borrador, completada y cancelada. Una actividad en
-borrador podrá conservar información incompleta; al completarla se aplicarán
-todas las validaciones funcionales.
+La actividad no tendrá un ciclo de estados. Para guardarla deberá contener al
+menos una línea válida y cumplir directamente todas las validaciones
+aplicables.
 
 ### ACT-RF-002 — Tipos de actividad configurables
 
 Los tipos de actividad se almacenarán como registros configurables, no como una
-selección Python cerrada. Un tipo contendrá al menos:
+selección Python cerrada. Cada tipo contendrá al menos:
 
 - Nombre.
 - Código técnico único y estable.
 - Estado activo o archivado.
-- Indicación de si permite registrar ejercicios.
-- Orden de presentación.
-- Configuración de medidas aplicables.
+- Secuencia.
+- Indicación de si requiere seleccionar ejercicios.
+- Ejercicios compatibles.
+- Indicadores de las columnas que deben mostrarse en las líneas.
 
-La primera versión podrá proporcionar datos iniciales para carrera, ciclismo y
-gimnasio, sin impedir que un responsable cree otros tipos.
+Los indicadores iniciales de presentación serán:
 
-### ACT-RF-003 — Catálogo de definiciones de medida
+- Series.
+- Repeticiones.
+- Peso.
+- Duración.
+- Distancia.
+- Desnivel positivo.
+- Frecuencia cardiaca.
+- Volumen.
+- Ritmo.
+- Velocidad.
 
-Las definiciones de medida serán reutilizables entre diferentes tipos de
-actividad y ejercicios. Cada definición contendrá:
+Estos indicadores controlarán la interfaz, pero no crearán ni eliminarán campos
+de la base de datos.
 
-- Nombre funcional.
-- Código técnico único y no traducible.
-- Tipo de dato admitido.
-- Unidad de almacenamiento y presentación.
-- Modo manual o calculado.
-- Tipo de cálculo controlado cuando sea una medida derivada.
+La primera versión podrá proporcionar tipos iniciales para gimnasio, carrera y
+ciclismo sin impedir que un responsable cree otros.
+
+### ACT-RF-003 — Catálogo de ejercicios
+
+Los ejercicios se almacenarán como registros configurables. Cada ejercicio
+contendrá:
+
+- Nombre.
 - Estado activo o archivado.
+- Descripción o instrucciones opcionales.
+- Tipos de actividad compatibles.
 
-Los cálculos y las relaciones entre medidas utilizarán el código técnico, nunca
-el nombre visible ni su traducción.
+Los tipos compatibles se editarán en el formulario del ejercicio mediante un
+campo Many2many presentado con etiquetas.
 
-El catálogo inicial deberá contemplar, al menos, duración, distancia, ritmo,
-velocidad, frecuencia cardiaca, desnivel, peso y repeticiones. La presencia de
-una definición en el catálogo no implica que se muestre en todas las
-actividades.
+Ejemplo:
 
-### ACT-RF-004 — Configuración de medidas por tipo de actividad
+```text
+Press de banca      → Gimnasio
+Sentadilla          → Gimnasio
+Carrera en cinta    → Gimnasio, Carrera
+Bicicleta estática  → Gimnasio, Ciclismo
+```
 
-Cada tipo de actividad configurará qué definiciones de medida utiliza. La línea
-de configuración indicará:
+El tipo de actividad podrá mostrar la relación inversa de ejercicios utilizando
+la misma tabla relacional, sin introducir otro modelo funcional.
 
-- Definición de medida.
-- Orden de presentación.
-- Si es obligatoria para completar la actividad.
-- Si el usuario puede introducirla manualmente.
-- Si se obtiene mediante un cálculo controlado.
+### ACT-RF-004 — Línea como bloque homogéneo
 
-Ejemplo inicial para carrera:
+`fitjourney.activity.line` representará un bloque de trabajo cuyos valores se
+mantienen constantes. Contendrá inicialmente:
 
-| Medida | Obligatoria | Introducción | Cálculo |
-|---|---:|---|---|
-| Duración total | Sí | Manual | — |
-| Distancia | Sí | Manual | — |
-| Ritmo medio | No | Solo lectura | Ritmo |
-| Frecuencia cardiaca media | No | Manual | — |
+- Actividad.
+- Secuencia.
+- Ejercicio opcional.
+- Número de series.
+- Repeticiones por serie.
+- Peso en kilogramos.
+- Duración total del bloque en segundos.
+- Distancia total del bloque en kilómetros.
+- Desnivel positivo acumulado del bloque en metros.
+- Frecuencia cardiaca media en pulsaciones por minuto.
+- Volumen total calculado.
+- Ritmo medio calculado.
+- Velocidad media calculada.
+- Notas opcionales.
 
-Ejemplo inicial para ciclismo:
+Una línea de fuerza podrá representar varias series iguales:
 
-| Medida | Obligatoria | Introducción | Cálculo |
-|---|---:|---|---|
-| Duración total | Sí | Manual | — |
-| Distancia | Sí | Manual | — |
-| Velocidad media | No | Solo lectura | Velocidad media |
-| Desnivel | No | Manual | — |
+```text
+Press de banca | 4 series | 12 repeticiones | 60 kg
+```
 
-### ACT-RF-005 — Generación de medidas de la actividad
+Cuando cambie el peso, las repeticiones o cualquier otra condición relevante,
+se añadirá otra línea para el mismo ejercicio:
 
-Al seleccionar un tipo de actividad, el sistema preparará automáticamente una
-línea `fitjourney.activity.measure` por cada medida configurada en el tipo.
+```text
+Press de banca | 2 series | 12 repeticiones | 60 kg
+Press de banca | 2 series | 10 repeticiones | 65 kg
+Press de banca | 1 serie  |  8 repeticiones | 70 kg
+```
 
-La generación deberá producir el mismo resultado desde el formulario, una
-creación ORM o una importación. Un `onchange` podrá mejorar la respuesta visual,
-pero no será la única garantía de creación.
+No existirá una restricción única por actividad y ejercicio. La secuencia
+conservará el orden de ejecución.
 
-No podrá existir más de una línea para la misma combinación de actividad y
-definición de medida.
+### ACT-RF-005 — Ejercicio opcional o requerido
 
-Si se cambia el tipo mientras todas las líneas generadas están vacías, el
-sistema podrá sustituirlas por la nueva configuración. Si alguna línea contiene
-un valor, el cambio no podrá eliminar información silenciosamente y deberá
-bloquearse hasta que el usuario realice una acción explícita de limpieza.
+El ejercicio de la línea será obligatorio cuando el tipo de actividad indique
+que trabaja con ejercicios. En los tipos de cardio general podrá permanecer
+vacío.
 
-Las modificaciones posteriores en la configuración de un tipo no deberán
-alterar silenciosamente actividades históricas ya completadas.
+Cuando se seleccione un ejercicio, el dominio deberá limitar los resultados a
+los ejercicios relacionados con el tipo de la actividad.
 
-### ACT-RF-006 — Medidas manuales y calculadas
+Ejemplo:
 
-Una línea manual permitirá introducir el valor compatible con su definición.
-Una línea calculada será de solo lectura y obtendrá su valor a partir de otras
-medidas de la misma actividad.
+- Gimnasio mostrará press de banca, sentadilla o plancha.
+- Carrera no ofrecerá ejercicios salvo que se hayan relacionado expresamente.
+- Un ejercicio archivado no podrá seleccionarse en actividades nuevas.
 
-La implementación distinguirá conceptualmente entre:
+### ACT-RF-006 — Volumen de entrenamiento
 
-- Valor introducido.
-- Valor calculado.
-- Valor efectivo utilizado para consultas e informes.
+El volumen de una línea se calculará mediante:
 
-Los cálculos disponibles serán una selección controlada implementada por el
-módulo. No se evaluarán expresiones Python ni fórmulas arbitrarias almacenadas
-en la base de datos.
+`volumen = series × repeticiones por serie × peso`
 
-Los cálculos iniciales serán:
+Ejemplo:
 
-- Ritmo medio a partir de duración y distancia.
-- Velocidad media a partir de distancia y duración.
-- Volumen de una serie a partir de peso y repeticiones.
-- Repetición máxima estimada cuando la especificación del cálculo sea aprobada.
+```text
+4 series × 12 repeticiones × 60 kg = 2.880 kg
+```
 
-Una medida calculada quedará vacía si faltan sus entradas o si estas no
-permiten un resultado válido. Los valores derivados destinados a búsquedas,
-agrupaciones o gráficas deberán almacenarse mediante mecanismos ORM
-recalculables.
+El volumen será de solo lectura y se almacenará para facilitar búsquedas,
+agrupaciones y gráficas. Permanecerá vacío o en cero cuando falte alguna entrada
+necesaria.
 
-### ACT-RF-007 — Cálculo del ritmo medio
+Cuando un ejercicio aparezca en varias líneas, su volumen total dentro de la
+actividad será la suma del volumen de esas líneas:
 
-El ritmo medio utilizará una duración almacenada en segundos y una distancia
-almacenada en kilómetros:
+```text
+Press de banca | 2 × 12 × 60 kg = 1.440 kg
+Press de banca | 2 × 10 × 65 kg = 1.300 kg
+                                  --------
+Volumen total                     2.740 kg
+```
 
-`ritmo (segundos/km) = duración (segundos) / distancia (km)`
+La suma por ejercicio se obtendrá inicialmente mediante vistas de análisis; no
+se duplicará como un campo almacenado en la cabecera.
+
+### ACT-RF-007 — Ritmo y velocidad
+
+La duración de la línea se almacenará en segundos y representará la duración
+total del bloque. La distancia se almacenará en kilómetros y representará la
+distancia total del bloque.
+
+El ritmo se calculará mediante:
+
+`ritmo (min/km) = (duración (segundos) / 60) / distancia (km)`
 
 Ejemplo:
 
 ```text
 Duración: 2.880 segundos
 Distancia: 10 kilómetros
-Ritmo: 288 segundos/km = 04:48 min/km
+Ritmo: 4,8 min/km = 04:48 min/km
 ```
 
-El ritmo se mostrará al usuario en formato `min/km`. Permanecerá vacío cuando
-la duración no sea positiva, la distancia no sea positiva o falte alguna de
-las dos medidas.
+El valor se almacenará como minutos decimales por kilómetro para permitir
+cálculos, filtros y gráficas. En las vistas se presentará en formato sexagesimal
+`m:ss` mediante el widget `float_time`; por ejemplo, el valor `6,9` se mostrará
+como `6:54 min/km`.
 
-La dependencia del cálculo se establecerá sobre los valores de las líneas de
-la misma actividad identificadas por los códigos técnicos `duration` y
-`distance`. El cálculo no dependerá de sus etiquetas visibles.
+La velocidad media se calculará mediante:
 
-La primera versión no encadenará una medida calculada como entrada de otra
-medida calculada. Una ampliación futura deberá definir expresamente un grafo y
-un orden de dependencias antes de permitir cálculos encadenados.
+`velocidad (km/h) = distancia (km) / (duración (segundos) / 3.600)`
 
-### ACT-RF-008 — Catálogo de ejercicios
+El ritmo y la velocidad serán de solo lectura. Permanecerán vacíos cuando la
+duración o la distancia no sean positivas.
 
-Los ejercicios se almacenarán como registros configurables. Cada ejercicio
-contendrá al menos:
+### ACT-RF-008 — Campos fijos y visibilidad dinámica
 
-- Nombre.
-- Código técnico único.
-- Estado activo o archivado.
-- Descripción o instrucciones opcionales.
-- Configuración de las medidas utilizadas por sus series.
+Todas las magnitudes iniciales existirán como campos de
+`fitjourney.activity.line`. El tipo de actividad decidirá qué columnas se
+presentan al usuario.
 
-Las medidas de un ejercicio no se limitarán a peso y repeticiones. Diferentes
-ejercicios podrán utilizar configuraciones distintas:
+Configuración orientativa:
 
-| Ejercicio | Medidas de serie |
-|---|---|
-| Press de banca | Peso y repeticiones |
-| Dominadas | Repeticiones y peso adicional opcional |
-| Plancha | Duración |
-| Cinta de correr | Duración y distancia |
+| Tipo | Ejercicio | Series | Repeticiones | Peso | Duración | Distancia | Desnivel + | FC | Volumen | Ritmo | Velocidad |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gimnasio | Sí | Sí | Sí | Sí | No | No | No | No | Sí | No | No |
+| Carrera | No | No | No | No | Sí | Sí | Sí | Sí | No | Sí | No |
+| Ciclismo | No | No | No | No | Sí | Sí | Sí | Sí | No | No | Sí |
 
-### ACT-RF-009 — Ejercicios realizados
+La ocultación o el modo de solo lectura en XML mejorará la experiencia de
+usuario, pero las reglas de integridad importantes también se comprobarán en
+Python.
 
-Una actividad cuyo tipo permita ejercicios podrá contener líneas
-`fitjourney.activity.exercise`. Cada línea representará la realización de un
-ejercicio del catálogo dentro de una sesión concreta y contendrá:
+Añadir una magnitud completamente nueva requerirá ampliar el modelo, las vistas
+y sus pruebas. Esta limitación se acepta para mantener una arquitectura clara y
+proporcionada al alcance actual.
 
-- Actividad.
-- Ejercicio.
-- Secuencia.
-- Notas opcionales.
-- Series realizadas.
+### ACT-RF-009 — Formulario de actividad
 
-No se utilizará una relación directa Many2many entre actividad y ejercicio,
-porque la aparición del ejercicio necesita identidad, orden, observaciones y
-series propias.
+El formulario será único para todos los tipos. Los datos comunes aparecerán en
+la cabecera y las líneas se editarán en una página llamada **Detalle**.
 
-### ACT-RF-010 — Series y medidas de serie
-
-Cada ejercicio realizado podrá contener varias series ordenadas. La serie será
-el agrupador de los valores registrados en un mismo bloque de trabajo.
-
-Ejemplo:
-
-```text
-Press de banca
-├── Serie 1
-│   ├── Peso: 60 kg
-│   └── Repeticiones: 10
-└── Serie 2
-    ├── Peso: 65 kg
-    └── Repeticiones: 8
-```
-
-Al crear una serie se prepararán las medidas configuradas en el ejercicio. Las
-medidas obligatorias se validarán al completar la actividad. Los registros
-dependientes de una actividad se eliminarán en cascada cuando se elimine
-legítimamente su actividad propietaria.
-
-### ACT-RF-011 — Presentación en el formulario
-
-El formulario de actividad será único y se adaptará a la configuración del
-tipo seleccionado. Los datos comunes aparecerán en la cabecera o zona principal
-y el contenido específico se organizará inicialmente en estas páginas:
+Ejemplo para carrera:
 
 ```text
 ┌────────────────────────────────────────────────────┐
-│ Actividad: Carrera                  Estado: Borrador│
+│ Actividad: Carrera                                  │
 ├────────────────────────────────────────────────────┤
 │ Perfil: Sergio                                     │
 │ Tipo: Carrera                                      │
 │ Fecha: 25/10/2026                                  │
 ├────────────────────────────────────────────────────┤
-│ [ Mediciones ] [ Ejercicios ] [ Notas ]            │
+│ [ Detalle ] [ Notas ]                              │
 │                                                    │
-│ Medición                   Valor       Unidad       │
-│ ──────────────────────────────────────────────     │
-│ Duración total             00:48:00                │
-│ Distancia                  10,00       km           │
-│ Ritmo medio                04:48       min/km       │
-│ Frecuencia cardiaca        152         ppm          │
+│ Duración       Distancia       Ritmo       FC media│
+│ ────────────────────────────────────────────────── │
+│ 00:48:00       10,00 km        04:48       152 ppm │
 └────────────────────────────────────────────────────┘
 ```
 
-- **Mediciones:** lista editable con nombre de medida, valor y unidad.
-- **Ejercicios:** ejercicios realizados y acceso a sus series; solo será útil
-  cuando el tipo permita ejercicios.
-- **Notas:** observaciones de la sesión.
-- **Importación:** información técnica de procedencia, restringida cuando
-  corresponda.
+Ejemplo para gimnasio:
 
-En la página Mediciones:
+```text
+┌───────────────────────────────────────────────────────────────┐
+│ Actividad: Gimnasio                                           │
+├───────────────────────────────────────────────────────────────┤
+│ Perfil: Sergio                                               │
+│ Tipo: Gimnasio                                               │
+│ Fecha: 25/10/2026                                            │
+├───────────────────────────────────────────────────────────────┤
+│ [ Detalle ] [ Notas ]                                        │
+│                                                              │
+│ Ejercicio          Series   Reps/serie   Peso       Volumen   │
+│ ───────────────────────────────────────────────────────────── │
+│ Press de banca        4         12        60 kg      2.880 kg │
+│ Press de banca        2          8        70 kg      1.120 kg │
+└───────────────────────────────────────────────────────────────┘
+```
 
-- El usuario no elegirá libremente las líneas generadas por el tipo.
-- El nombre y la unidad serán de solo lectura.
-- Las medidas manuales permitirán editar el valor.
-- Las medidas calculadas mostrarán un valor de solo lectura.
-- El orden seguirá la configuración del tipo de actividad.
+Las páginas o columnas no crearán formularios distintos por modalidad. La misma
+vista se adaptará mediante los indicadores del tipo seleccionado.
 
-No se crearán formularios diferentes para carrera, ciclismo y gimnasio. Las
-vistas especializadas o resúmenes visuales podrán añadirse después sin cambiar
-el modelo de dominio.
+### ACT-RF-010 — Cambio del tipo de actividad
 
-### ACT-RF-012 — Procedencia e importaciones futuras
+Mientras la actividad no tenga líneas, el usuario podrá cambiar libremente su
+tipo. Si ya contiene líneas, el cambio no podrá ocultar, invalidar o
+reinterpretar silenciosamente sus valores.
 
-La actividad identificará inicialmente su procedencia como manual o importada.
-Podrá conservar una referencia externa que permita reconocer el registro de
-origen y evitar duplicados.
+La primera implementación deberá bloquear el cambio de tipo cuando existan
+líneas. El usuario podrá eliminarlas explícitamente antes de cambiarlo.
 
-La primera versión no dependerá de un proveedor concreto. Cada integración
-futura deberá residir en un addon separado y transformar sus datos al modelo
-canónico de `fitjourney_activity`.
-
-### ACT-RF-013 — Consulta y análisis
-
-El usuario podrá consultar sus actividades por fecha, tipo y estado. La
-estructura deberá permitir analizar posteriormente la evolución de un
-ejercicio por perfil y fecha.
-
-Para facilitar búsquedas, agrupaciones y gráficas, las medidas de serie podrán
-exponer como campos relacionados almacenados el perfil, la fecha de actividad
-y el ejercicio. Una capa estadística posterior podrá agregar por sesión:
-
-- Peso máximo.
-- Número de series.
-- Máximo de repeticiones.
-- Volumen total.
-- Repetición máxima estimada.
-
-Los datos detallados de las series seguirán siendo la fuente original; los
-resultados agregados no deberán sustituirlos.
-
-### ACT-RF-014 — Validación y consistencia
+### ACT-RF-011 — Validación y consistencia
 
 El sistema deberá impedir:
 
 - Actividades sin perfil o sin tipo.
-- Duplicidad de una medida dentro de una misma actividad o serie.
-- Completar una actividad sin sus medidas obligatorias.
-- Valores incompatibles con el tipo de dato o la unidad configurada.
-- Divisiones por cero en medidas calculadas.
-- Pérdida silenciosa de valores al cambiar el tipo de actividad o ejercicio.
-- Introducción manual de valores en medidas exclusivamente calculadas.
+- Guardar una actividad sin líneas.
+- Líneas sin actividad.
+- Series o repeticiones negativas.
+- Peso, duración, distancia, desnivel positivo o frecuencia cardiaca negativos.
+- Series con valor cero cuando se utilicen métricas de fuerza.
+- Seleccionar un ejercicio incompatible con el tipo de actividad.
+- Dejar el ejercicio vacío cuando el tipo lo requiera.
+- Divisiones por cero en el cálculo de ritmo o velocidad.
+- Introducción manual en volumen, ritmo o velocidad.
+- Pérdida silenciosa de líneas al cambiar el tipo.
 
-Las validaciones estructurales no emitirán juicios médicos ni deportivos sobre
-el rendimiento del usuario.
+Una línea deberá contener al menos una magnitud significativa además de su
+identidad. Las validaciones estructurales evitarán errores evidentes, pero no
+emitirán juicios médicos o deportivos sobre el rendimiento.
+
+### ACT-RF-012 — Procedencia e importaciones futuras
+
+La actividad identificará inicialmente su procedencia como manual o importada.
+Podrá conservar una referencia externa para reconocer el registro de origen y
+evitar duplicados.
+
+La primera versión no dependerá de un proveedor concreto. Cada integración
+futura deberá residir en un addon separado y transformar sus datos a
+`fitjourney.activity` y `fitjourney.activity.line`.
+
+No se creará inicialmente un modelo independiente de proveedor o procedencia.
+
+### ACT-RF-013 — Consulta y análisis
+
+El usuario podrá consultar actividades por fecha y tipo. Las líneas
+permitirán analizar, entre otros:
+
+- Peso máximo por ejercicio y fecha.
+- Volumen total por ejercicio y actividad.
+- Evolución de repeticiones y carga.
+- Distancia y duración.
+- Desnivel positivo acumulado.
+- Evolución del ritmo.
+- Evolución de la velocidad.
+
+La línea accederá al perfil, fecha y tipo mediante `activity_id`. No se
+duplicarán inicialmente como campos relacionados almacenados.
+
+Si una vista pivot, gráfica o una necesidad de rendimiento demuestra que esos
+campos son necesarios, podrán añadirse posteriormente de forma justificada.
+
+### ACT-RF-014 — Privacidad y permisos
+
+Los usuarios solamente podrán consultar y modificar actividades pertenecientes
+a su perfil. La misma propiedad se aplicará a las líneas recorriendo
+`activity_id.profile_id`.
+
+El Responsable de FitJourney podrá mantener los catálogos de tipos y ejercicios
+sin obtener acceso transversal a actividades personales.
+
+El Administrador de datos conservará el acceso transversal explícito definido
+por `fitjourney_core`.
+
+Las ACL y reglas de registro deberán probar de forma independiente:
+
+- Actividades propias y ajenas.
+- Líneas propias y ajenas.
+- Catálogos globales.
+- Acceso del responsable.
+- Acceso del administrador de datos.
+
+### ACT-RF-015 — Integridad histórica
+
+Archivar un tipo o un ejercicio impedirá utilizarlo en registros nuevos, pero
+no eliminará ni invalidará actividades históricas.
+
+Las modificaciones de los indicadores visuales de un tipo no borrarán valores
+existentes. Los cálculos almacenados deberán poder recomputarse desde sus
+entradas.
+
+### ACT-RF-016 — Nombre interno secuencial
+
+Al guardar una actividad nueva, el sistema compondrá automáticamente su campo
+`name` mediante una secuencia global de Odoo con código técnico
+`fitjourney.activity`.
+
+La secuencia utilizará el prefijo `AC` y cinco posiciones numéricas. Los
+primeros valores serán `AC00001`, `AC00002` y `AC00003`.
+
+El nombre será obligatorio, único, de solo lectura y no se copiará al duplicar
+una actividad. Una copia recibirá el siguiente valor disponible. La secuencia
+será estándar y podrá contener saltos si una transacción consume un número y
+posteriormente se revierte.
 
 ## 7. Decisiones de arquitectura
 
 ### 7.1. Dependencias entre addons
 
-`fitjourney_activity` dependerá directamente de `fitjourney_core` para utilizar
-el perfil y sus grupos de seguridad. No dependerá del agregador
+`fitjourney_activity` dependerá directamente de `fitjourney_core` para
+utilizar el perfil y sus grupos de seguridad. No dependerá del agregador
 `fitjourney`, evitando dependencias circulares.
 
 El agregador podrá depender de `fitjourney_activity` cuando se decida incluir
-este dominio en la instalación completa de FitJourney.
+este dominio en la instalación completa.
 
-### 7.2. Modelo híbrido
+### 7.2. Cuatro modelos funcionales
 
-`fitjourney.activity` contendrá exclusivamente campos estructurales comunes.
-Las magnitudes variables se almacenarán en registros de medida. Esta decisión
-evita añadir columnas opcionales por cada nueva modalidad y permite que la
-configuración sea real.
+La primera versión se limitará a:
 
-No se reutilizarán `fitjourney.metric` ni `fitjourney.metric.type` para datos de
-sesión. Esos modelos pertenecen al histórico corporal y de bienestar del
-perfil; las medidas de actividad tienen ciclo de vida, contexto y reglas
-distintas.
+1. `fitjourney.activity.type`.
+2. `fitjourney.exercise`.
+3. `fitjourney.activity`.
+4. `fitjourney.activity.line`.
 
-### 7.3. Unidades canónicas iniciales
+No se introducirán modelos para definiciones de medida, configuración de
+medidas, ejercicios realizados, series o valores de serie.
 
-Las unidades internas iniciales serán:
+### 7.3. Línea como unidad de registro
 
+La línea combina el ejercicio opcional y las magnitudes del bloque. Esta
+decisión evita repetir una línea por cada serie idéntica y conserva la
+posibilidad de registrar diferentes cargas creando varias líneas para el mismo
+ejercicio.
+
+### 7.4. Relación tipo–ejercicio
+
+La compatibilidad se representará mediante un Many2many. No tendrá un modelo
+intermedio explícito porque la relación inicial no necesita atributos como
+prioridad, obligatoriedad o fechas de vigencia.
+
+Si en el futuro la relación necesitara datos propios, se evaluará entonces su
+conversión en modelo explícito.
+
+### 7.5. Campos fijos frente a medidas dinámicas
+
+Las magnitudes se implementarán como campos conocidos en la línea. Esta decisión
+facilita formularios, importaciones, cálculos y análisis, a cambio de requerir
+una ampliación de código cuando se incorpore una magnitud nueva.
+
+### 7.6. Sin duplicación anticipada
+
+`fitjourney.activity.line` no repetirá inicialmente perfil, fecha ni tipo como
+campos relacionados almacenados. Estos datos se alcanzarán mediante
+`activity_id`.
+
+La desnormalización solo se realizará ante una necesidad funcional o de
+rendimiento comprobada.
+
+### 7.7. Unidades canónicas iniciales
+
+Las unidades internas serán:
+
+- Kilogramos para peso y volumen.
 - Segundos para duración.
 - Kilómetros para distancia.
-- Kilogramos para peso o carga.
-- Repeticiones como valor entero.
-- Segundos por kilómetro para ritmo.
+- Metros para desnivel positivo acumulado.
+- Pulsaciones por minuto para frecuencia cardiaca.
+- Minutos decimales por kilómetro para ritmo.
+- Kilómetros por hora para velocidad.
 
-La presentación podrá formatear estos valores sin modificar la unidad canónica
-almacenada. Las conversiones a sistemas alternativos quedan fuera del alcance
-inicial.
-
-### 7.4. Integridad histórica
-
-Las actividades completadas conservarán la configuración efectiva con la que
-fueron registradas. Archivar o modificar un catálogo no deberá reinterpretar ni
-eliminar silenciosamente valores históricos.
-
-### 7.5. Seguridad por perfil
-
-La propiedad de todos los datos personales se resolverá a través de la
-actividad y su `profile_id`. Los modelos hijos deberán permitir aplicar y probar
-el mismo aislamiento, incluso cuando expongan campos relacionados almacenados
-para informes.
-
-Los catálogos serán datos globales de configuración; las sesiones, ejercicios
-realizados, series y valores serán datos personales.
+La presentación podrá formatear duración y ritmo sin modificar su valor
+canónico. La primera versión no realizará conversiones de unidad.
 
 ## 8. Documentación de modelos
 
 ### 8.1. `fitjourney.activity.type`
 
-Catálogo de modalidades de actividad. Define su identidad, si admite ejercicios
-y qué medidas deben generarse en sus sesiones. Es configuración global y no
-contiene datos personales.
+Catálogo global de modalidades. Determina si las líneas requieren ejercicio,
+qué ejercicios son compatibles y qué columnas deben mostrarse.
 
-### 8.2. `fitjourney.activity.measure.type`
+Características principales:
 
-Catálogo de magnitudes utilizables en actividades y ejercicios. Establece un
-código técnico estable, tipo de dato, unidad y, cuando corresponda, un cálculo
-controlado. No almacena valores realizados por usuarios.
+- Configurable y archivable.
+- Código técnico único.
+- Relación Many2many con ejercicios.
+- Indicadores de presentación.
+- No contiene datos personales.
 
-### 8.3. `fitjourney.activity.type.measure`
+### 8.2. `fitjourney.exercise`
 
-Modelo de configuración intermedio entre un tipo de actividad y una definición
-de medida. Añade obligatoriedad, modo de introducción y orden, propiedades que
-dependen del contexto del tipo y no de la definición global.
+Catálogo global de ejercicios reutilizables. Indica en qué tipos de actividad
+puede seleccionarse.
 
-### 8.4. `fitjourney.activity`
+Características principales:
 
-Representa una sesión concreta y constituye la raíz de propiedad de sus datos.
-Está vinculada obligatoriamente a un perfil y agrupa sus medidas, ejercicios,
-procedencia y estado.
+- Configurable y archivable.
+- Tipos compatibles mostrados como etiquetas.
+- No contiene resultados ni datos personales.
 
-### 8.5. `fitjourney.activity.measure`
+### 8.3. `fitjourney.activity`
 
-Valor manual o calculado de una definición de medida dentro de una actividad.
-Su unicidad se determina por la actividad y la definición. Los valores
-calculados dependen de otras líneas de la misma sesión mediante códigos
-técnicos estables.
+Cabecera de una sesión concreta y raíz de propiedad de sus datos. Siempre
+pertenece a un perfil y agrupa sus líneas.
 
-### 8.6. `fitjourney.exercise`
+Características principales:
 
-Catálogo global de ejercicios. Describe el movimiento y configura qué medidas
-se registran en sus series. Un mismo ejercicio puede reutilizarse en múltiples
-sesiones y perfiles.
+- Nombre interno único generado mediante `ir.sequence`.
+- Perfil obligatorio.
+- Tipo y fecha obligatorios.
+- Procedencia.
+- Referencia externa opcional.
+- Relación One2many con líneas.
+- Aplicación de privacidad por propietario.
 
-### 8.7. Configuración de medidas de ejercicio
+### 8.4. `fitjourney.activity.line`
 
-Modelo intermedio pendiente de nombre técnico definitivo que asocia ejercicios
-con definiciones de medida y establece orden, obligatoriedad y modo de cálculo.
-Su nombre se aprobará antes de implementar los modelos.
+Bloque homogéneo de trabajo dentro de una actividad. Combina un ejercicio
+opcional con las magnitudes introducidas y calculadas.
 
-### 8.8. `fitjourney.activity.exercise`
+Características principales:
 
-Representa un ejercicio concreto realizado dentro de una sesión. Conserva su
-orden, notas y series y evita utilizar una relación Many2many que no podría
-alojar adecuadamente esos datos.
-
-### 8.9. `fitjourney.activity.set`
-
-Representa una serie de un ejercicio realizado. Agrupa las medidas que deben
-interpretarse conjuntamente, como peso y repeticiones.
-
-### 8.10. `fitjourney.activity.set.measure`
-
-Almacena el valor manual o calculado de una definición de medida dentro de una
-serie. Su propiedad y privacidad derivan de la actividad a través del ejercicio
-realizado.
+- Pertenece obligatoriamente a una actividad.
+- Puede repetir el mismo ejercicio en varias líneas.
+- Agrupa varias series idénticas.
+- Calcula volumen, ritmo y velocidad.
+- No duplica perfil, fecha ni tipo.
+- Hereda su propiedad y privacidad desde la actividad.
 
 ## 9. Escenarios de aceptación
 
-### EA-001 — Registro de una carrera
+### EA-001 — Bloque de fuerza con series idénticas
+
+1. El usuario crea una actividad de tipo Gimnasio.
+2. Añade una línea de Press de banca.
+3. Indica cuatro series, doce repeticiones y sesenta kilogramos.
+4. Guarda la línea.
+
+Resultado esperado: existe una sola línea y su volumen calculado es
+2.880 kilogramos.
+
+### EA-002 — Diferentes bloques del mismo ejercicio
+
+1. El usuario crea una actividad de gimnasio.
+2. Registra Press de banca con dos series de doce repeticiones a sesenta
+   kilogramos.
+3. Añade otra línea de Press de banca con dos series de diez repeticiones a
+   sesenta y cinco kilogramos.
+
+Resultado esperado: ambas líneas son válidas, conservan su orden y el volumen
+total analizable del ejercicio es 2.740 kilogramos.
+
+### EA-003 — Registro de una carrera
 
 1. El usuario crea una actividad de tipo Carrera.
-2. El sistema genera duración, distancia, ritmo y frecuencia cardiaca según la
-   configuración vigente.
-3. El usuario introduce 2.880 segundos y 10 kilómetros.
-4. El sistema calcula 288 segundos por kilómetro y muestra `04:48 min/km`.
-5. El usuario completa la actividad.
+2. Añade una línea con 2.880 segundos y 10 kilómetros.
+3. Guarda la actividad.
 
-Resultado esperado: la actividad queda asociada a su perfil, conserva sus
-valores y el ritmo no puede editarse manualmente.
+Resultado esperado: el ritmo calculado es 4,8 minutos por kilómetro y se
+muestra como `04:48 min/km`.
 
-### EA-002 — Medidas obligatorias
+### EA-004 — Ejercicios compatibles
 
-1. El usuario crea una carrera.
-2. Introduce la duración, pero deja vacía la distancia.
-3. Intenta completar la actividad.
+1. Press de banca está relacionado con Gimnasio, pero no con Carrera.
+2. El usuario edita una actividad de tipo Carrera.
+3. Intenta seleccionar Press de banca.
 
-Resultado esperado: el sistema mantiene la actividad en borrador e informa de
-la medida obligatoria pendiente.
+Resultado esperado: el ejercicio no aparece en el selector y el servidor
+rechaza igualmente una asignación incompatible.
 
-### EA-003 — Sesión de gimnasio
+### EA-005 — Visibilidad según el tipo
 
-1. El usuario crea una actividad cuyo tipo permite ejercicios.
-2. Añade Press de banca.
-3. Añade una serie con 60 kg y 10 repeticiones.
-4. Añade una segunda serie con 65 kg y 8 repeticiones.
-5. Completa la actividad.
+1. El usuario abre una actividad de Carrera.
+2. Consulta la página Detalle.
+3. Abre después una actividad de Gimnasio.
 
-Resultado esperado: las series permanecen vinculadas al ejercicio realizado y
-a la actividad del perfil, y pueden recuperarse cronológicamente.
+Resultado esperado: Carrera muestra duración, distancia, ritmo y frecuencia
+cardiaca; Gimnasio muestra ejercicio, series, repeticiones, peso y volumen.
 
-### EA-004 — Cambio seguro de tipo
+### EA-006 — Cambio seguro de tipo
 
-1. El usuario crea una carrera e introduce una distancia.
+1. El usuario crea una actividad de Carrera con una línea.
 2. Intenta cambiar su tipo a Ciclismo.
 
-Resultado esperado: el sistema impide eliminar o reinterpretar silenciosamente
-la medida existente y solicita una acción explícita antes del cambio.
+Resultado esperado: el sistema bloquea el cambio hasta que el usuario elimine
+explícitamente las líneas.
 
-### EA-005 — Aislamiento entre usuarios
+### EA-007 — Aislamiento entre usuarios
 
 1. Dos usuarios disponen de perfiles y actividades diferentes.
-2. El primer usuario intenta consultar la actividad o las series del segundo.
+2. El primer usuario intenta consultar la actividad o las líneas del segundo.
 
-Resultado esperado: las reglas de acceso impiden la consulta en todos los
-modelos personales implicados.
+Resultado esperado: las reglas de registro impiden la consulta en ambos
+modelos.
 
-### EA-006 — Creación fuera del formulario
+### EA-008 — Integridad histórica
 
-1. Se crea una actividad mediante ORM o importación indicando un tipo.
-2. No se proporcionan explícitamente las líneas configuradas.
+1. Se guarda una actividad que utiliza Press de banca.
+2. El responsable archiva posteriormente el ejercicio.
 
-Resultado esperado: el sistema crea las mismas líneas de medida que habría
-preparado el formulario y no genera duplicados.
+Resultado esperado: el ejercicio deja de estar disponible para nuevas líneas,
+pero continúa visible en la actividad histórica.
+
+### EA-009 — Nombre interno automático
+
+1. El usuario crea y guarda la primera actividad.
+2. El sistema consume la secuencia de actividades.
+3. El usuario duplica la actividad creada.
+
+Resultado esperado: la primera actividad recibe `AC00001` y la copia recibe el
+siguiente valor disponible, sin reutilizar el nombre original.
 
 ## 10. Matriz de trazabilidad
 
 | Requisito | Estado funcional | Implementación | Verificación |
 |---|---|---|---|
-| ACT-RF-001 | Aprobado | Pendiente | Pendiente |
-| ACT-RF-002 | Aprobado | Pendiente | Pendiente |
-| ACT-RF-003 | Aprobado | Pendiente | Pendiente |
-| ACT-RF-004 | Aprobado | Pendiente | Pendiente |
-| ACT-RF-005 | Aprobado | Pendiente | Pendiente |
-| ACT-RF-006 | Aprobado | Pendiente | Pendiente |
-| ACT-RF-007 | Aprobado | Pendiente | Pendiente |
-| ACT-RF-008 | Aprobado | Pendiente | Pendiente |
-| ACT-RF-009 | Aprobado | Pendiente | Pendiente |
+| ACT-RF-001 | Aprobado | En desarrollo | Pendiente |
+| ACT-RF-002 | Aprobado | Implementado | Pendiente |
+| ACT-RF-003 | Aprobado | Implementado | Pendiente |
+| ACT-RF-004 | Aprobado | En desarrollo | Pendiente |
+| ACT-RF-005 | Aprobado | En desarrollo | Pendiente |
+| ACT-RF-006 | Aprobado | En desarrollo | Pendiente |
+| ACT-RF-007 | Aprobado | En desarrollo | Pendiente |
+| ACT-RF-008 | Aprobado | Implementado | Pendiente |
+| ACT-RF-009 | Aprobado | Implementado | Pendiente |
 | ACT-RF-010 | Aprobado | Pendiente | Pendiente |
 | ACT-RF-011 | Aprobado | Pendiente | Pendiente |
-| ACT-RF-012 | Aprobado | Pendiente | Pendiente |
-| ACT-RF-013 | Aprobado | Pendiente | Pendiente |
-| ACT-RF-014 | Aprobado | Pendiente | Pendiente |
+| ACT-RF-012 | Aprobado | En desarrollo | Pendiente |
+| ACT-RF-013 | Aprobado | En desarrollo | Pendiente |
+| ACT-RF-014 | Aprobado | Implementado | Pendiente |
+| ACT-RF-015 | Aprobado | Pendiente | Pendiente |
+| ACT-RF-016 | Aprobado | Implementado | Pendiente |
 
-## 11. Decisiones pendientes antes de implementar modelos
+## 11. Orden de desarrollo
 
-- Nombre técnico definitivo del modelo de configuración de medidas por
-  ejercicio.
-- Tipos de dato exactos admitidos por las definiciones de medida en la primera
-  versión.
-- Representación ORM final de valor introducido, calculado y efectivo.
-- Fórmula concreta y límites de uso de la repetición máxima estimada.
-- Estrategia de conservación de etiquetas y unidades históricas cuando cambie
-  una definición global.
-- Conjunto exacto de datos iniciales que instalará el módulo.
+El desarrollo se realizará en incrementos separados:
+
+1. Estructura instalable del addon.
+2. Modelos `fitjourney.activity` y `fitjourney.activity.line` con sus cálculos.
+3. Modelo `fitjourney.activity.type` y relación con la actividad.
+4. Modelo `fitjourney.exercise`, relación Many2many y relación con la línea.
+5. Restricciones e integridad.
+6. ACL y reglas de registro.
+7. Datos iniciales.
+8. Vistas de configuración.
+9. Vistas de actividad y líneas.
+10. Acciones y menús.
+11. Pruebas automatizadas.
+
+Cada incremento actualizará su trazabilidad y no se marcará como verificado
+hasta ejecutar correctamente sus pruebas en Odoo 19 Community.

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fitjourney_activity_type_user,fitjourney.activity.type.user,model_fitjourney_activity_type,fitjourney_core.group_fitjourney_user,1,0,0,0
+access_fitjourney_activity_type_manager,fitjourney.activity.type.manager,model_fitjourney_activity_type,fitjourney_core.group_fitjourney_manager,1,1,1,1
+access_fitjourney_exercise_user,fitjourney.exercise.user,model_fitjourney_exercise,fitjourney_core.group_fitjourney_user,1,0,0,0
+access_fitjourney_exercise_manager,fitjourney.exercise.manager,model_fitjourney_exercise,fitjourney_core.group_fitjourney_manager,1,1,1,1
+access_fitjourney_activity_user,fitjourney.activity.user,model_fitjourney_activity,fitjourney_core.group_fitjourney_user,1,1,1,1
+access_fitjourney_activity_line_user,fitjourney.activity.line.user,model_fitjourney_activity_line,fitjourney_core.group_fitjourney_user,1,1,1,1

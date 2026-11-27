@@ -1,0 +1,21 @@
+{
+    "name": "FitJourney Activity",
+    "author": "Sergio Campos",
+    "summary": "Physical activity and exercise tracking for FitJourney",
+    "version": "19.0.1.0.0",
+    "category": "Productivity/Fitness",
+    "license": "LGPL-3",
+    "icon": "/fitjourney_activity/static/description/icon-v16.png",
+    "depends": ["fitjourney_core"],
+    "data": [
+        "security/fitjourney_activity_security.xml",
+        "security/ir.model.access.csv",
+        "data/fitjourney_activity_sequence.xml",
+        "views/fitjourney_activity_views.xml",
+        "views/fitjourney_activity_type_views.xml",
+        "views/fitjourney_exercise_views.xml",
+        "views/fitjourney_activity_menus.xml",
+    ],
+    "application": False,
+    "installable": True,
+}

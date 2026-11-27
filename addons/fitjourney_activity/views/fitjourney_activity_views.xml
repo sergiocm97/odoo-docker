@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="fitjourney_activity_view_list" model="ir.ui.view">
+        <field name="name">fitjourney.activity.list</field>
+        <field name="model">fitjourney.activity</field>
+        <field name="arch" type="xml">
+            <list string="Activities" default_order="started_at desc, id desc">
+                <field name="name"/>
+                <field name="started_at"/>
+                <field name="activity_type_id"/>
+                <field
+                    name="profile_id"
+                    groups="fitjourney_core.group_fitjourney_data_administrator"
+                />
+                <field name="source"/>
+                <field name="external_reference" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="fitjourney_activity_view_form" model="ir.ui.view">
+        <field name="name">fitjourney.activity.form</field>
+        <field name="model">fitjourney.activity</field>
+        <field name="arch" type="xml">
+            <form string="Activity">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field
+                                name="profile_id"
+                                groups="fitjourney_core.group_fitjourney_data_administrator"
+                                options="{'no_create': True}"
+                            />
+                            <field
+                                name="activity_type_id"
+                                readonly="id and line_ids"
+                                options="{'no_create': True}"
+                            />
+                            <field name="started_at"/>
+                        </group>
+                        <group>
+                            <field name="source"/>
+                            <field
+                                name="external_reference"
+                                invisible="source != 'imported'"
+                            />
+                        </group>
+                    </group>
+
+                    <field name="requires_exercise" invisible="1"/>
+                    <field name="show_set_count" invisible="1"/>
+                    <field name="show_repetitions" invisible="1"/>
+                    <field name="show_weight" invisible="1"/>
+                    <field name="show_duration" invisible="1"/>
+                    <field name="show_distance" invisible="1"/>
+                    <field name="show_elevation_gain" invisible="1"/>
+                    <field name="show_heart_rate" invisible="1"/>
+                    <field name="show_volume" invisible="1"/>
+                    <field name="show_pace" invisible="1"/>
+                    <field name="show_speed" invisible="1"/>
+
+                    <notebook>
+                        <page string="Details" name="details">
+                            <field name="line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field
+                                        name="exercise_id"
+                                        required="parent.requires_exercise"
+                                        column_invisible="not parent.requires_exercise"
+                                        domain="[('activity_type_ids', 'in', [parent.activity_type_id])]"
+                                        options="{'no_create': True, 'no_open': True}"
+                                    />
+                                    <field
+                                        name="set_count"
+                                        string="Sets"
+                                        column_invisible="not parent.show_set_count"
+                                    />
+                                    <field
+                                        name="repetitions"
+                                        string="Repetitions per set"
+                                        column_invisible="not parent.show_repetitions"
+                                    />
+                                    <field
+                                        name="weight_kg"
+                                        string="Weight (kg)"
+                                        column_invisible="not parent.show_weight"
+                                    />
+                                    <field
+                                        name="duration_seconds"
+                                        string="Duration (s)"
+                                        column_invisible="not parent.show_duration"
+                                    />
+                                    <field
+                                        name="distance_km"
+                                        string="Distance (km)"
+                                        column_invisible="not parent.show_distance"
+                                    />
+                                    <field
+                                        name="elevation_gain_m"
+                                        string="Elevation Gain (m)"
+                                        column_invisible="not parent.show_elevation_gain"
+                                    />
+                                    <field
+                                        name="average_heart_rate_bpm"
+                                        string="Average HR (bpm)"
+                                        column_invisible="not parent.show_heart_rate"
+                                    />
+                                    <field
+                                        name="total_volume_kg"
+                                        string="Volume (kg)"
+                                        readonly="1"
+                                        column_invisible="not parent.show_volume"
+                                    />
+                                    <field
+                                        name="pace_minutes_per_km"
+                                        string="Pace (min/km)"
+                                        widget="float_time"
+                                        readonly="1"
+                                        column_invisible="not parent.show_pace"
+                                    />
+                                    <field
+                                        name="average_speed_kmh"
+                                        string="Speed (km/h)"
+                                        readonly="1"
+                                        column_invisible="not parent.show_speed"
+                                    />
+                                    <field name="note" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="fitjourney_activity_view_search" model="ir.ui.view">
+        <field name="name">fitjourney.activity.search</field>
+        <field name="model">fitjourney.activity</field>
+        <field name="arch" type="xml">
+            <search string="Activities">
+                <field name="name"/>
+                <field name="activity_type_id"/>
+                <field name="started_at"/>
+                <field name="source"/>
+                <field
+                    name="profile_id"
+                    groups="fitjourney_core.group_fitjourney_data_administrator"
+                />
+                <filter
+                    name="manual"
+                    string="Manual"
+                    domain="[('source', '=', 'manual')]"
+                />
+                <filter
+                    name="imported"
+                    string="Imported"
+                    domain="[('source', '=', 'imported')]"
+                />
+                <filter
+                    name="group_by_activity_type"
+                    string="Activity Type"
+                    context="{'group_by': 'activity_type_id'}"
+                />
+                <filter
+                    name="group_by_month"
+                    string="Month"
+                    context="{'group_by': 'started_at:month'}"
+                />
+                <filter
+                    name="group_by_profile"
+                    string="Profile"
+                    context="{'group_by': 'profile_id'}"
+                    groups="fitjourney_core.group_fitjourney_data_administrator"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="fitjourney_activity_action" model="ir.actions.act_window">
+        <field name="name">Activities</field>
+        <field name="res_model">fitjourney.activity</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="search_view_id"
+            ref="fitjourney_activity_view_search"
+        />
+        <field
+            name="group_ids"
+            eval="[(4, ref('fitjourney_core.group_fitjourney_user'))]"
+        />
+    </record>
+</odoo>
