@@ -1,0 +1,406 @@
+# Spanish translation for fitjourney_core.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric_type__active
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__age
+msgid "Age"
+msgstr "Edad"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__birth_date
+msgid "Birth Date"
+msgstr "Fecha de nacimiento"
+
+#. module: fitjourney_core
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_profile_view_form
+msgid "Body Fat (%)"
+msgstr "Grasa corporal (%)"
+
+#. module: fitjourney_core
+#: model:fitjourney.metric.type,name:fitjourney_core.metric_type_body_fat_percentage
+msgid "Body Fat Percentage"
+msgstr "Porcentaje de grasa corporal"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__body_mass_index
+msgid "Body Mass Index"
+msgstr "Índice de masa corporal"
+
+#. module: fitjourney_core
+#: model:fitjourney.metric.type,name:fitjourney_core.metric_type_weight
+msgid "Body Weight"
+msgstr "Peso corporal"
+
+#. module: fitjourney_core
+#: model:ir.model.fields.selection,name:fitjourney_core.selection__fitjourney_metric_type__unit__bpm
+msgid "bpm"
+msgstr "ppm"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,help:fitjourney_core.field_fitjourney_profile__waist_to_height_ratio
+msgid ""
+"Calculated by dividing the latest waist circumference by the latest height, "
+"using centimetres for both measurements. NICE reference ranges: 0.40-0.49, "
+"healthy central adiposity; 0.50-0.59, increased central adiposity; 0.60 or "
+"above, high central adiposity. A simple reference is to keep the waist below "
+"half of the height. This is a screening indicator, not a diagnosis. For "
+"adults, these ranges are mainly recommended when BMI is below 35 kg/m²."
+msgstr ""
+"Se calcula dividiendo el último perímetro de cintura entre la última "
+"estatura, ambos en centímetros. Intervalos de referencia del NICE: de 0,40 a "
+"0,49, adiposidad central saludable; de 0,50 a 0,59, adiposidad central "
+"aumentada; a partir de 0,60, adiposidad central alta. Como referencia "
+"sencilla, conviene mantener la cintura por debajo de la mitad de la "
+"estatura. Es un indicador de cribado. Por sí solo no permite establecer un "
+"diagnóstico. En adultos, estos intervalos se recomiendan principalmente "
+"cuando el IMC es inferior a 35 kg/m²."
+
+#. module: fitjourney_core
+#: model:ir.model.fields,help:fitjourney_core.field_fitjourney_profile__body_mass_index
+msgid ""
+"Calculated by dividing the latest weight in kilograms by the square of the "
+"latest height in metres. Adult reference ranges: below 18.5, underweight; "
+"18.5-24.9, normal weight; 25.0-29.9, pre-obesity; 30.0-34.9, obesity class "
+"I; 35.0-39.9, obesity class II; 40.0 or above, obesity class III. BMI is a "
+"screening indicator, not a diagnosis, and these adult ranges must not be "
+"applied directly to children or adolescents."
+msgstr ""
+"Se calcula dividiendo el último peso en kilogramos entre el cuadrado de la "
+"última estatura en metros. Intervalos de referencia para adultos: menos de "
+"18,5, bajo peso; de 18,5 a 24,9, peso normal; de 25,0 a 29,9, preobesidad; "
+"de 30,0 a 34,9, obesidad de clase I; de 35,0 a 39,9, obesidad de clase II; "
+"40,0 o más, obesidad de clase III. El IMC es un indicador de cribado. Por sí "
+"solo no permite establecer un diagnóstico. Estos intervalos para adultos no "
+"deben aplicarse directamente a niños ni adolescentes."
+
+#. module: fitjourney_core
+#: model:res.groups,comment:fitjourney_core.group_fitjourney_data_administrator
+msgid "Can access all FitJourney personal data for authorized administration."
+msgstr ""
+"Puede acceder a todos los datos personales de FitJourney para tareas de "
+"administración autorizadas."
+
+#. module: fitjourney_core
+#: model:res.groups,comment:fitjourney_core.group_fitjourney_manager
+msgid "Can configure FitJourney without implicit access to personal profiles."
+msgstr ""
+"Puede configurar FitJourney. El acceso a perfiles personales requiere "
+"permisos explícitos."
+
+#. module: fitjourney_core
+#: model:res.groups,comment:fitjourney_core.group_fitjourney_user
+msgid "Can manage their own FitJourney profile."
+msgstr "Puede gestionar su propio perfil de FitJourney."
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric_type__code
+msgid "Code"
+msgstr "Código"
+
+#. module: fitjourney_core
+#: model:ir.ui.menu,name:fitjourney_core.fitjourney_menu_configuration
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: fitjourney_core
+#: model:ir.module.module,summary:base.module_fitjourney_core
+msgid "Core profiles, goals and wellness tracking for FitJourney"
+msgstr "Perfiles, objetivos y seguimiento del bienestar en FitJourney"
+
+#. module: fitjourney_core
+#: model:res.groups,name:fitjourney_core.group_fitjourney_data_administrator
+msgid "Data Administrator"
+msgstr "Administrador de datos"
+
+#. module: fitjourney_core
+#: model:ir.model.constraint,message:fitjourney_core.constraint_fitjourney_profile_user_unique
+msgid "Each user can only have one FitJourney profile."
+msgstr "Cada usuario solo puede tener un perfil de FitJourney."
+
+#. module: fitjourney_core
+#: model:ir.module.module,shortdesc:base.module_fitjourney_core
+msgid "FitJourney Core"
+msgstr "FitJourney — Núcleo"
+
+#. module: fitjourney_core
+#: model:ir.model,name:fitjourney_core.model_fitjourney_metric
+msgid "FitJourney Metric"
+msgstr "Medición de FitJourney"
+
+#. module: fitjourney_core
+#: model:ir.model,name:fitjourney_core.model_fitjourney_metric_type
+msgid "FitJourney Metric Type"
+msgstr "Tipo de métrica de FitJourney"
+
+#. module: fitjourney_core
+#: model:ir.model,name:fitjourney_core.model_fitjourney_profile
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_profile_view_form
+msgid "FitJourney Profile"
+msgstr "Perfil de FitJourney"
+
+#. module: fitjourney_core
+#: model:fitjourney.metric.type,name:fitjourney_core.metric_type_height
+msgid "Height"
+msgstr "Estatura"
+
+#. module: fitjourney_core
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_profile_view_form
+msgid "Height (cm)"
+msgstr "Estatura (cm)"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__lang
+msgid "Language"
+msgstr "Idioma"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__latest_body_fat_percentage
+msgid "Latest Body Fat Percentage"
+msgstr "Último porcentaje de grasa corporal"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__latest_height
+msgid "Latest Height"
+msgstr "Última estatura registrada"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__latest_muscle_mass_percentage
+msgid "Latest Muscle Mass Percentage"
+msgstr "Último porcentaje de masa muscular"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__latest_resting_heart_rate
+msgid "Latest Resting Heart Rate"
+msgstr "Última frecuencia cardiaca en reposo"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__latest_waist_circumference
+msgid "Latest Waist Circumference"
+msgstr "Último perímetro de cintura"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__latest_weight
+msgid "Latest Weight"
+msgstr "Último peso registrado"
+
+#. module: fitjourney_core
+#: model:res.groups,name:fitjourney_core.group_fitjourney_manager
+msgid "Manager"
+msgstr "Responsable"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric__measured_at
+msgid "Measured At"
+msgstr "Fecha de medición"
+
+#. module: fitjourney_core
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_metric_view_form
+msgid "Measurement"
+msgstr "Medición"
+
+#. module: fitjourney_core
+#: model:ir.actions.act_window,name:fitjourney_core.fitjourney_metric_action
+#: model:ir.ui.menu,name:fitjourney_core.fitjourney_menu_metric
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_metric_view_list
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_metric_view_search
+msgid "Measurements"
+msgstr "Mediciones"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__metric_ids
+msgid "Metric"
+msgstr "Mediciones"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric__metric_type_id
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_metric_view_search
+msgid "Metric Type"
+msgstr "Tipo de métrica"
+
+#. module: fitjourney_core
+#: model:ir.actions.act_window,name:fitjourney_core.fitjourney_metric_type_action
+#: model:ir.ui.menu,name:fitjourney_core.fitjourney_menu_metric_type
+msgid "Metric Types"
+msgstr "Tipos de métrica"
+
+#. module: fitjourney_core
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_profile_view_form
+msgid "Muscle Mass (%)"
+msgstr "Masa muscular (%)"
+
+#. module: fitjourney_core
+#: model:fitjourney.metric.type,name:fitjourney_core.metric_type_muscle_mass_percentage
+msgid "Muscle Mass Percentage"
+msgstr "Porcentaje de masa muscular"
+
+#. module: fitjourney_core
+#. odoo-python
+#: code:addons/fitjourney_core/models/fitjourney_profile.py:0
+#: model:ir.actions.server,name:fitjourney_core.fitjourney_profile_action_my
+#: model:ir.ui.menu,name:fitjourney_core.fitjourney_menu_profile
+msgid "My Profile"
+msgstr "Mi perfil"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric_type__name
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: fitjourney_core
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_metric_view_form
+msgid "Optional note..."
+msgstr "Nota opcional..."
+
+#. module: fitjourney_core
+#: model:ir.model.fields.selection,name:fitjourney_core.selection__fitjourney_metric_type__validation_rule__percentage
+msgid "Percentage"
+msgstr "Porcentaje"
+
+#. module: fitjourney_core
+#: model:ir.model.fields.selection,name:fitjourney_core.selection__fitjourney_metric_type__validation_rule__positive
+msgid "Positive"
+msgstr "Positivo"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric__profile_id
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_metric_view_search
+msgid "Profile"
+msgstr "Perfil"
+
+#. module: fitjourney_core
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_profile_view_list
+msgid "Profiles"
+msgstr "Perfiles"
+
+#. module: fitjourney_core
+#: model:fitjourney.metric.type,name:fitjourney_core.metric_type_resting_heart_rate
+msgid "Resting Heart Rate"
+msgstr "Frecuencia cardiaca en reposo"
+
+#. module: fitjourney_core
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_profile_view_form
+msgid "Resting Heart Rate (bpm)"
+msgstr "Frecuencia cardiaca en reposo (ppm)"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric_type__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric__source
+msgid "Source"
+msgstr "Procedencia"
+
+#. module: fitjourney_core
+#. odoo-python
+#: code:addons/fitjourney_core/models/fitjourney_profile.py:0
+msgid "The date of birth cannot be in the future."
+msgstr "La fecha de nacimiento no puede ser futura."
+
+#. module: fitjourney_core
+#. odoo-python
+#: code:addons/fitjourney_core/models/fitjourney_metric.py:0
+msgid "The measurement date cannot be in the future."
+msgstr "La fecha de medición no puede ser futura."
+
+#. module: fitjourney_core
+#. odoo-python
+#: code:addons/fitjourney_core/models/fitjourney_metric.py:0
+msgid "The measurement value must be greater than zero."
+msgstr "El valor de la medición debe ser mayor que cero."
+
+#. module: fitjourney_core
+#: model:ir.model.constraint,message:fitjourney_core.constraint_fitjourney_metric_type_code_unique
+msgid "The metric type code must be unique."
+msgstr "El código del tipo de métrica debe ser único."
+
+#. module: fitjourney_core
+#. odoo-python
+#: code:addons/fitjourney_core/models/fitjourney_metric.py:0
+msgid "The percentage value must be between zero and one hundred."
+msgstr "El porcentaje debe estar entre 0 y 100."
+
+#. module: fitjourney_core
+#. odoo-python
+#: code:addons/fitjourney_core/models/fitjourney_profile.py:0
+msgid "The profile owner cannot be changed."
+msgstr "No se puede cambiar el propietario del perfil."
+
+#. module: fitjourney_core
+#. odoo-python
+#: code:addons/fitjourney_core/models/fitjourney_profile.py:0
+msgid "The requested metric type is not configured."
+msgstr "El tipo de métrica solicitado no está configurado."
+
+#. module: fitjourney_core
+#. odoo-python
+#: code:addons/fitjourney_core/models/fitjourney_profile.py:0
+msgid "The requested metric type is not supported."
+msgstr "El tipo de métrica solicitado no es compatible."
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__tz
+msgid "Timezone"
+msgstr "Zona horaria"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric__unit
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric_type__unit
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__user_id
+#: model:res.groups,name:fitjourney_core.group_fitjourney_user
+msgid "User"
+msgstr "Usuario"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric_type__validation_rule
+msgid "Validation Rule"
+msgstr "Regla de validación"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_metric__value
+msgid "Value"
+msgstr "Valor"
+
+#. module: fitjourney_core
+#: model:fitjourney.metric.type,name:fitjourney_core.metric_type_waist_circumference
+msgid "Waist Circumference"
+msgstr "Perímetro de cintura"
+
+#. module: fitjourney_core
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_profile_view_form
+msgid "Waist Circumference (cm)"
+msgstr "Perímetro de cintura (cm)"
+
+#. module: fitjourney_core
+#: model:ir.model.fields,field_description:fitjourney_core.field_fitjourney_profile__waist_to_height_ratio
+msgid "Waist To Height Ratio"
+msgstr "Relación cintura-estatura"
+
+#. module: fitjourney_core
+#: model_terms:ir.ui.view,arch_db:fitjourney_core.fitjourney_profile_view_form
+msgid "Weight (kg)"
+msgstr "Peso (kg)"

@@ -5,7 +5,7 @@
 | Módulo técnico | `fitjourney_core` |
 | Nombre de producto | FitJourney |
 | Versión objetivo | Odoo 19 Community |
-| Versión de la especificación | 0.10.2 |
+| Versión de la especificación | 0.10.3 |
 | Estado | Borrador inicial |
 
 ## Cómo leer este documento
@@ -191,6 +191,8 @@ activos. Cada objetivo podrá contener:
 ### RF-006 — Métricas
 
 El usuario podrá registrar mediciones fechadas asociadas a su perfil.
+Al pulsar «Nuevo» en el listado general de Mediciones, el formulario
+cargará por defecto el perfil activo del usuario conectado.
 
 El catálogo inicial incluirá:
 
@@ -437,6 +439,7 @@ la evolución del usuario.
 Características principales:
 
 - Propietario indirecto obligatorio mediante `profile_id`.
+- Perfil activo del usuario conectado como valor predeterminado de `profile_id`.
 - Tipo obligatorio mediante `metric_type_id` y unidad relacionada de solo
   lectura.
 - Fecha y hora `measured_at`, valor numérico, procedencia y nota opcional.
@@ -542,6 +545,10 @@ y gráficas deberán incluir etiquetas o descripciones comprensibles.
 **Dado** un perfil con consentimiento válido  
 **cuando** el usuario registra una medición compatible con su tipo y unidad  
 **entonces** la medición aparece en su histórico con fecha y procedencia.
+
+Si el usuario tiene un perfil activo y pulsa «Nuevo» desde el listado general
+de Mediciones, el formulario muestra su perfil y la medición se guarda
+asociada a él.
 
 ### EA-004 — Seguimiento de un objetivo
 
@@ -689,6 +696,7 @@ errores ni datos residuales inesperados.
 | 0.10.0 | Catálogo inicial, vistas de mediciones y accesos segmentados desde el perfil |
 | 0.10.1 | IMC calculado en el perfil con baremos orientativos para adultos y advertencias de uso |
 | 0.10.2 | Circunferencia de cintura y relación cintura-altura calculada con referencia NICE |
+| 0.10.3 | Perfil activo del usuario como valor predeterminado al crear una medición desde el listado general |
 
 ## 15. Aislamiento diagnóstico temporal
 

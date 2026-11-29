@@ -1,0 +1,348 @@
+# Spanish translation for fitjourney_activity.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__active
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_exercise__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: fitjourney_activity
+#: model:ir.actions.act_window,name:fitjourney_activity.fitjourney_activity_action
+#: model:ir.ui.menu,name:fitjourney_activity.fitjourney_menu_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_list
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_search
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__activity_id
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Activity"
+msgstr "Actividad"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__activity_type_id
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_exercise__activity_type_ids
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_type_view_form
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_search
+msgid "Activity Type"
+msgstr "Tipo de actividad"
+
+#. module: fitjourney_activity
+#: model:ir.actions.act_window,name:fitjourney_activity.fitjourney_activity_type_action
+#: model:ir.ui.menu,name:fitjourney_activity.fitjourney_menu_activity_type
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_type_view_list
+msgid "Activity Types"
+msgstr "Tipos de actividad"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__average_heart_rate_bpm
+msgid "Average Heart Rate Bpm"
+msgstr "Frecuencia cardiaca media (ppm)"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Average HR (bpm)"
+msgstr "FC media (ppm)"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__average_speed_kmh
+msgid "Average Speed Kmh"
+msgstr "Velocidad media (km/h)"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__code
+msgid "Code"
+msgstr "Código"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_exercise__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Details"
+msgstr "Detalle"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Distance (km)"
+msgstr "Distancia (km)"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__distance_km
+msgid "Distance Km"
+msgstr "Distancia (km)"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Duration (s)"
+msgstr "Duración (s)"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__duration_seconds
+msgid "Duration Seconds"
+msgstr "Duración (s)"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Elevation Gain (m)"
+msgstr "Desnivel positivo (m)"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__elevation_gain_m
+msgid "Elevation Gain M"
+msgstr "Desnivel positivo (m)"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__exercise_id
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__exercise_ids
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_exercise_view_form
+msgid "Exercise"
+msgstr "Ejercicio"
+
+#. module: fitjourney_activity
+#: model:ir.actions.act_window,name:fitjourney_activity.fitjourney_exercise_action
+#: model:ir.ui.menu,name:fitjourney_activity.fitjourney_menu_exercise
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_type_view_form
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_exercise_view_list
+msgid "Exercises"
+msgstr "Ejercicios"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__external_reference
+msgid "External Reference"
+msgstr "Referencia externa"
+
+#. module: fitjourney_activity
+#: model:ir.model,name:fitjourney_activity.model_fitjourney_activity
+#: model:ir.module.module,shortdesc:base.module_fitjourney_activity
+msgid "FitJourney Activity"
+msgstr "Actividad de FitJourney"
+
+#. module: fitjourney_activity
+#: model:ir.model,name:fitjourney_activity.model_fitjourney_activity_line
+msgid "FitJourney Activity Line"
+msgstr "Línea de actividad de FitJourney"
+
+#. module: fitjourney_activity
+#: model:ir.model,name:fitjourney_activity.model_fitjourney_activity_type
+msgid "FitJourney Activity Type"
+msgstr "Tipo de actividad de FitJourney"
+
+#. module: fitjourney_activity
+#: model:ir.model,name:fitjourney_activity.model_fitjourney_exercise
+msgid "FitJourney Exercise"
+msgstr "Ejercicio de FitJourney"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields.selection,name:fitjourney_activity.selection__fitjourney_activity__source__imported
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_search
+msgid "Imported"
+msgstr "Importada"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__line_ids
+msgid "Line"
+msgstr "Líneas"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_search
+msgid "Month"
+msgstr "Mes"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__name
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__name
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_exercise__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: fitjourney_activity
+#. odoo-python
+#: code:addons/fitjourney_activity/models/fitjourney_activity.py:0
+msgid "New"
+msgstr "Nueva"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__note
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Notes"
+msgstr "Notas"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Pace (min/km)"
+msgstr "Ritmo (min/km)"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__pace_minutes_per_km
+msgid "Pace Minutes Per Km"
+msgstr "Ritmo (min/km)"
+
+#. module: fitjourney_activity
+#: model:ir.module.module,summary:base.module_fitjourney_activity
+msgid "Physical activity and exercise tracking for FitJourney"
+msgstr "Registro de actividad física y ejercicios en FitJourney"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__profile_id
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_search
+msgid "Profile"
+msgstr "Perfil"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__repetitions
+msgid "Repetitions"
+msgstr "Repeticiones"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Repetitions per set"
+msgstr "Repeticiones por serie"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__requires_exercise
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__requires_exercise
+msgid "Requires Exercise"
+msgstr "Requiere ejercicio"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__sequence
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__set_count
+msgid "Set Count"
+msgstr "Número de series"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Sets"
+msgstr "Series"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__show_distance
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__show_distance
+msgid "Show Distance"
+msgstr "Mostrar distancia"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__show_duration
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__show_duration
+msgid "Show Duration"
+msgstr "Mostrar duración"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__show_elevation_gain
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__show_elevation_gain
+msgid "Show Elevation Gain"
+msgstr "Mostrar desnivel positivo"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__show_heart_rate
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__show_heart_rate
+msgid "Show Heart Rate"
+msgstr "Mostrar frecuencia cardiaca"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__show_pace
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__show_pace
+msgid "Show Pace"
+msgstr "Mostrar ritmo"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__show_repetitions
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__show_repetitions
+msgid "Show Repetitions"
+msgstr "Mostrar repeticiones"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__show_set_count
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__show_set_count
+msgid "Show Set Count"
+msgstr "Mostrar series"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__show_speed
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__show_speed
+msgid "Show Speed"
+msgstr "Mostrar velocidad"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__show_volume
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__show_volume
+msgid "Show Volume"
+msgstr "Mostrar volumen"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__show_weight
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_type__show_weight
+msgid "Show Weight"
+msgstr "Mostrar peso"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__source
+msgid "Source"
+msgstr "Procedencia"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Speed (km/h)"
+msgstr "Velocidad (km/h)"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity__started_at
+msgid "Started At"
+msgstr "Fecha y hora de inicio"
+
+#. module: fitjourney_activity
+#: model:ir.model.constraint,message:fitjourney_activity.constraint_fitjourney_activity_name_unique
+msgid "The activity name must be unique."
+msgstr "La referencia de la actividad debe ser única."
+
+#. module: fitjourney_activity
+#: model:ir.model.constraint,message:fitjourney_activity.constraint_fitjourney_activity_type_code_unique
+msgid "The activity type code must be unique."
+msgstr "El código del tipo de actividad debe ser único."
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__total_volume_kg
+msgid "Total Volume Kg"
+msgstr "Volumen total (kg)"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_type_view_form
+msgid "Visible Columns"
+msgstr "Columnas visibles"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Volume (kg)"
+msgstr "Volumen (kg)"
+
+#. module: fitjourney_activity
+#: model_terms:ir.ui.view,arch_db:fitjourney_activity.fitjourney_activity_view_form
+msgid "Weight (kg)"
+msgstr "Peso (kg)"
+
+#. module: fitjourney_activity
+#: model:ir.model.fields,field_description:fitjourney_activity.field_fitjourney_activity_line__weight_kg
+msgid "Weight Kg"
+msgstr "Peso (kg)"

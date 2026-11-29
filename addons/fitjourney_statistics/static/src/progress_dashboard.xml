@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="fitjourney_statistics.ProgressDashboard">
+        <div class="container-xl h-100 overflow-auto py-3 px-3 px-lg-4">
+            <h1 class="h3 mb-3">Mi progreso</h1>
+
+            <div t-if="state.loading" class="alert alert-info" role="status">
+                Cargando tu historial…
+            </div>
+            <div t-elif="state.loadFailed" class="alert alert-warning" role="alert">
+                No se pudo cargar tu historial.
+                <button type="button" class="btn btn-link p-0 ms-2" t-on-click="loadProgress">
+                    Reintentar
+                </button>
+            </div>
+
+            <label class="d-block mb-3">
+                <span class="form-label">Periodo</span>
+                <select
+                    class="form-select form-select-sm w-auto"
+                    t-model="state.period"
+                    t-on-change="changePeriod"
+                >
+                    <option value="30_days">Últimos 30 días</option>
+                    <option value="90_days">Últimos 90 días</option>
+                    <option value="12_months">Últimos 12 meses</option>
+                </select>
+            </label>
+
+            <div class="row row-cols-1 row-cols-md-2 g-3" t-att-aria-busy="state.loading ? 'true' : 'false'">
+                <div t-foreach="charts" t-as="chart" t-key="chart.key" class="col">
+                    <section class="card h-100 rounded-3 shadow-sm">
+                        <div class="card-body p-3">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2"
+                                 style="min-height: 2rem;">
+                                <h2 class="h6 d-flex align-items-center gap-2 mb-0">
+                                    <span
+                                        class="rounded-circle p-1 flex-shrink-0"
+                                        t-att-style="'background-color: ' + chart.palette.accent"
+                                        aria-hidden="true"
+                                    />
+                                    <t t-esc="chart.title"/>
+                                </h2>
+                                <label t-if="chart.key === 'exercise_weight'" class="mw-100">
+                                    <span class="visually-hidden">Ejercicio</span>
+                                    <select
+                                        class="form-select form-select-sm w-auto mw-100"
+                                        t-model="state.exerciseId"
+                                        t-on-change="changeExercise"
+                                        t-att-disabled="!state.exercises.length"
+                                    >
+                                        <option value="" disabled="disabled">Selecciona un ejercicio</option>
+                                        <option
+                                            t-foreach="state.exercises"
+                                            t-as="exercise"
+                                            t-key="exercise.id"
+                                            t-att-value="'' + exercise.id"
+                                            t-esc="exercise.name"
+                                        />
+                                    </select>
+                                </label>
+                            </div>
+                            <t t-if="!state.loading and !state.loadFailed">
+                                <t t-set="points" t-value="state.series[chart.key] || []"/>
+                                <ProgressChart
+                                    t-if="points.length"
+                                    title="chart.title"
+                                    unit="chart.unit"
+                                    points="points"
+                                    palette="chart.palette"
+                                />
+                                <p t-else="" class="text-muted mb-0">
+                                    Sin datos para este periodo.
+                                </p>
+                            </t>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="fitjourney_statistics.ProgressChart">
+        <div class="position-relative w-100" style="height: clamp(9rem, 18vh, 11rem);">
+            <canvas t-ref="canvas" role="img" t-att-aria-label="props.title"/>
+        </div>
+    </t>
+</templates>

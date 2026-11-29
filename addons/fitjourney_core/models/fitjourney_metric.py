@@ -11,6 +11,10 @@ class FitJourneyMetric(models.Model):
     profile_id = fields.Many2one(
         "fitjourney.profile",
         required=True,
+        default=lambda self: self.env["fitjourney.profile"].search(
+            [("user_id", "=", self.env.uid)],
+            limit=1,
+        ),
         ondelete="cascade",
         readonly=True,
     )

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="fitjourney_menu_progress"
+        name="Mi progreso"
+        parent="fitjourney_core.fitjourney_menu_root"
+        action="fitjourney_statistics_action_progress"
+        sequence="5"
+        groups="fitjourney_core.group_fitjourney_user"
+    />
+</odoo>

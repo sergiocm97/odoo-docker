@@ -5,7 +5,7 @@
 | Módulo técnico | `fitjourney` |
 | Nombre de producto | FitJourney |
 | Versión objetivo | Odoo 19 Community |
-| Versión de la especificación | 0.1.0 |
+| Versión de la especificación | 0.1.1 |
 | Estado | Aprobado |
 
 ## 1. Propósito
@@ -24,6 +24,9 @@ obligatorios de la aplicación.
 Dependencias actuales:
 
 - `fitjourney_core`: perfiles, seguridad y elementos funcionales compartidos.
+- `fitjourney_statistics`: panel Mi progreso y entrada principal de FitJourney.
+  Este addon incorpora `fitjourney_activity` como dependencia para leer el
+  historial de entrenamiento.
 
 Los módulos opcionales, especialmente integraciones externas y funcionalidades
 de inteligencia artificial, no se añadirán como dependencias obligatorias sin

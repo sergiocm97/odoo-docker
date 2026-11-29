@@ -1,0 +1,37 @@
+# Spanish translation for fitjourney_statistics.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: fitjourney_statistics
+#: model:ir.module.module,shortdesc:base.module_fitjourney_statistics
+msgid "FitJourney Statistics"
+msgstr "FitJourney — Estadísticas"
+
+#. module: fitjourney_statistics
+#: model:ir.module.module,summary:base.module_fitjourney_statistics
+msgid "Personal progress dashboard for FitJourney"
+msgstr "Panel de progreso personal de FitJourney"
+
+#. module: fitjourney_statistics
+#. odoo-python
+#: code:addons/fitjourney_statistics/models/fitjourney_profile.py:0
+msgid "Select a valid exercise."
+msgstr "Selecciona un ejercicio válido."
+
+#. module: fitjourney_statistics
+#. odoo-python
+#: code:addons/fitjourney_statistics/models/fitjourney_profile.py:0
+msgid "Select a valid progress period."
+msgstr "Selecciona un periodo válido."
+
+#. module: fitjourney_statistics
+#. odoo-python
+#: code:addons/fitjourney_statistics/models/fitjourney_profile.py:0
+msgid "You do not have access to FitJourney progress."
+msgstr "No tienes acceso al panel de progreso de FitJourney."

@@ -1,0 +1,14 @@
+# Spanish translation for fitjourney.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: fitjourney
+#: model:ir.module.module,summary:base.module_fitjourney
+msgid "Personal fitness, health and progress management"
+msgstr "Gestión personal de la actividad física, la salud y el progreso"
